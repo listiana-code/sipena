@@ -651,7 +651,7 @@ export const AdminSesiLanjutan: React.FC = () => {
 
               {sessionMethod === 'online' && (
                 <div className="space-y-1.5 p-3.5 bg-[#F7FBF9] rounded-xl border border-[#E4ECE8]">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                       <Video className="h-3.5 w-3.5 text-emerald-700" />
                       <span>Tautan / Link Google Meet</span>
@@ -695,7 +695,7 @@ export const AdminSesiLanjutan: React.FC = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8]">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8]">
                 <button
                   type="button"
                   onClick={() => setIsScheduleModalOpen(false)}
@@ -720,8 +720,8 @@ export const AdminSesiLanjutan: React.FC = () => {
       {/* MODAL TOLAK USULAN */}
       {/* ==================================================================== */}
       {isRejectModalOpen && selectedFollowup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden text-xs sm:text-sm">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-[#E4ECE8] text-xs sm:text-sm my-auto">
             <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9]">
               <h3 className="text-sm font-bold text-slate-900">
                 Tolak Usulan Sesi Lanjutan
@@ -1137,9 +1137,9 @@ export const AdminRujukan: React.FC = () => {
 
       {/* MODAL BUAT RUJUKAN BARU */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50">
-          <div className="w-full max-w-xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden">
-            <div className="p-4 sm:p-5 bg-[#F7FBF9] border-b border-[#E4ECE8] flex items-center justify-between">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+          <div className="w-full max-w-xl max-h-[90dvh] flex flex-col bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden my-auto">
+            <div className="p-4 sm:p-5 bg-[#F7FBF9] border-b border-[#E4ECE8] flex items-center justify-between gap-2 shrink-0">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Buat Surat Rujukan Baru
@@ -1150,14 +1150,15 @@ export const AdminRujukan: React.FC = () => {
               </div>
               <button
                 type="button"
+                aria-label="Tutup modal buat surat rujukan"
                 onClick={() => setIsAddModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EFF8F4] transition-colors cursor-pointer"
+                className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EFF8F4] transition-colors cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateReferral} className="p-4 sm:p-5 space-y-3.5 text-xs sm:text-sm">
+            <form onSubmit={handleCreateReferral} className="p-4 sm:p-5 space-y-3.5 text-xs sm:text-sm overflow-y-auto overscroll-contain">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -1261,7 +1262,7 @@ export const AdminRujukan: React.FC = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8]">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8]">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}

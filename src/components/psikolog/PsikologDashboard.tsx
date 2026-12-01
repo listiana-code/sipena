@@ -483,7 +483,7 @@ export const PsikologDashboard: React.FC<PsikologDashboardProps> = ({ onNavigate
 
       {/* Strip Metrik KPI Balanced 6-Kolom */}
       <section aria-label="Ringkasan praktik psikolog">
-        <div className="bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[#E4ECE8] overflow-hidden">
+        <div className="bg-[#E4ECE8] rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px overflow-hidden">
           {metricsCards.map((card, idx) => {
             const Icon = card.icon;
             return (
@@ -495,7 +495,7 @@ export const PsikologDashboard: React.FC<PsikologDashboardProps> = ({ onNavigate
                   onNavigate(card.target);
                 }}
                 className={`group p-4 transition-colors flex flex-col justify-between gap-2.5 cursor-pointer ${
-                  idx === 0 ? 'bg-[#EAF7F2]/75 hover:bg-[#EAF7F2]' : 'hover:bg-[#F4F8F6]'
+                  idx === 0 ? 'bg-[#EAF7F2] hover:bg-[#DFF3EB]' : 'bg-white hover:bg-[#F4F8F6]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -520,7 +520,7 @@ export const PsikologDashboard: React.FC<PsikologDashboardProps> = ({ onNavigate
         <div className="lg:col-span-2 space-y-6">
           {/* Agenda Konseling Hari Ini */}
           <section className="bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div>
                 <h2 className="font-bold text-slate-900 text-sm">Agenda Konseling Hari Ini</h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -907,8 +907,8 @@ export const PsikologDashboard: React.FC<PsikologDashboardProps> = ({ onNavigate
           aria-modal="true"
           aria-labelledby="quick-note-title"
         >
-          <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex items-center justify-between gap-3 shrink-0">
+          <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden max-h-[90dvh] flex flex-col">
+            <div className="px-4 sm:px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
                 <h3 id="quick-note-title" className="font-bold text-slate-900 text-sm">
                   Dokumentasi Catatan Evaluasi Klinis
@@ -940,8 +940,8 @@ export const PsikologDashboard: React.FC<PsikologDashboardProps> = ({ onNavigate
               </div>
             </div>
 
-            <form onSubmit={handleSaveQuickNote} className="p-5 space-y-5 text-xs overflow-y-auto">
-              <div className="px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] border border-[#E4ECE8] text-slate-700 flex items-center justify-between gap-3">
+            <form onSubmit={handleSaveQuickNote} className="p-4 sm:p-5 space-y-5 text-xs overflow-y-auto overscroll-contain">
+              <div className="px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] border border-[#E4ECE8] text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2">
                   <UserCheck className="h-4 w-4 text-emerald-700 shrink-0" />
                   <span>Periksa riwayat psikolog terdahulu dan surat rujukan pegawai sebelum mencatat.</span>
@@ -1070,18 +1070,18 @@ export const PsikologDashboard: React.FC<PsikologDashboardProps> = ({ onNavigate
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E4ECE8]">
+              <div className="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-[#E4ECE8]">
                 <button
                   type="button"
                   onClick={() => setQuickNoteSession(null)}
-                  className="h-9 px-4 rounded-xl border border-[#E4ECE8] text-slate-700 hover:bg-[#EFF8F4] font-semibold cursor-pointer transition-colors"
+                  className="min-h-9 py-2 px-4 rounded-xl border border-[#E4ECE8] text-slate-700 hover:bg-[#EFF8F4] font-semibold cursor-pointer transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={!isQuickNoteReportComplete || isSavingNote}
-                  className={`inline-flex items-center gap-2 h-9 px-4 rounded-xl text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-2 min-h-9 py-2 px-4 rounded-xl text-xs font-semibold transition-colors ${
                     isQuickNoteReportComplete
                       ? 'bg-[#1D9B7E] hover:bg-[#157D65] text-white cursor-pointer'
                       : 'bg-slate-200 text-slate-400 cursor-not-allowed'

@@ -145,7 +145,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
 
       {/* Strip Metrik KPI Unified */}
       <section aria-label="Ringkasan indikator operasional">
-        <div className="bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[#E4ECE8] overflow-hidden">
+        <div className="bg-[#E4ECE8] rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-px overflow-hidden">
           {summaryMetrics.map((metric, idx) => {
             const Icon = metric.icon;
             return (
@@ -157,7 +157,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                   onNavigate(metric.target);
                 }}
                 className={`group p-4 sm:p-5 transition-colors flex flex-col justify-between gap-3 cursor-pointer ${
-                  idx === 0 ? 'bg-[#EAF7F2]/75 hover:bg-[#EAF7F2]' : 'hover:bg-[#F4F8F6]'
+                  idx === 0 ? 'bg-[#EAF7F2] hover:bg-[#DFF3EB]' : 'bg-white hover:bg-[#F4F8F6]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">

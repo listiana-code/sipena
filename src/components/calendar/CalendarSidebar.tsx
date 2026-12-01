@@ -51,7 +51,7 @@ export const CalendarSidebar: React.FC<CalendarSidebarProps> = ({
     psychologists.length > 0 && selectedPsychologistIds.length === psychologists.length;
 
   return (
-    <div className={`w-64 flex flex-col gap-4 p-3 bg-white border-r border-[#E4ECE8] ${className}`}>
+    <div className={`w-full lg:w-64 flex flex-col gap-4 p-3 bg-white border-b lg:border-b-0 lg:border-r border-[#E4ECE8] ${className}`}>
       {/* Tombol + Buat Utama */}
       <button
         onClick={onCreateClick}

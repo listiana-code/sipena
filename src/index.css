@@ -88,6 +88,19 @@
     outline: 2px solid #1D9B7E;
     outline-offset: 2px;
   }
+
+  html, main {
+    scroll-padding-top: 4.5rem;
+  }
+
+  /* Cegah iOS Safari auto-zoom saat mengetuk input/select/textarea di perangkat mobile */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
 }
 
 .tabular-nums {
@@ -107,12 +120,13 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .animate-page-enter {
-  animation: page-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Gunakan backwards (bukan both/forwards) agar transform tidak tertinggal dan menjebak modal position:fixed */
+  animation: page-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

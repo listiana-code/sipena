@@ -96,18 +96,18 @@ export const PegawaiRiwayatModal: React.FC<PegawaiRiwayatModalProps> = ({
   const totalCompletedSessions = allSessions.filter((s) => s.status === 'selesai' || s.has_notes).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto">
-      <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden my-6 animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[92vh]">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+      <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[92dvh]">
         
         {/* ==================================================================== */}
         {/* HEADER MODAL: IDENTITAS RESCUER / PEGAWAI */}
         {/* ==================================================================== */}
-        <div className="bg-[#12382F] p-5 sm:p-6 text-white shrink-0 relative border-b border-[#1E4D42]">
-          <div className="absolute top-4 right-4 flex items-center gap-2">
+        <div className="bg-[#12382F] p-4 sm:p-6 text-white shrink-0 relative border-b border-[#1E4D42]">
+          <div className="flex items-center justify-end gap-2 mb-3 sm:mb-0 sm:absolute sm:top-4 sm:right-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold border border-white/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold border border-white/20 transition-colors cursor-pointer"
               title="Kembali"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-slate-200" />
@@ -116,14 +116,15 @@ export const PegawaiRiwayatModal: React.FC<PegawaiRiwayatModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition-all cursor-pointer"
+              aria-label="Tutup riwayat pegawai"
+              className="p-2 sm:p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition-colors cursor-pointer"
               title="Tutup riwayat"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pr-10">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:pr-36">
             {pegawai?.foto_url ? (
               <img
                 src={pegawai.foto_url}

@@ -463,9 +463,9 @@ export const AdminPengajuan: React.FC = () => {
 
       {/* MODAL KONFIRMASI JADWAL & PENUGASAN PSIKOLOG */}
       {isConfirmModalOpen && selectedReq && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9]">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+          <div className="relative w-full max-w-lg max-h-[90dvh] flex flex-col bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden my-auto">
+            <div className="px-4 sm:px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] shrink-0">
               <h3 className="text-sm font-bold text-slate-900">
                 Konfirmasi Jadwal & Tugaskan Psikolog
               </h3>
@@ -474,7 +474,7 @@ export const AdminPengajuan: React.FC = () => {
               </p>
             </div>
 
-            <form onSubmit={handleConfirmSubmit} className="p-5 space-y-4 text-xs sm:text-sm">
+            <form onSubmit={handleConfirmSubmit} className="p-4 sm:p-5 space-y-4 text-xs sm:text-sm overflow-y-auto overscroll-contain">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Pilih Psikolog Pendamping
@@ -497,7 +497,7 @@ export const AdminPengajuan: React.FC = () => {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Tanggal Sesi Resmi
@@ -524,7 +524,7 @@ export const AdminPengajuan: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Metode Konseling
@@ -624,7 +624,7 @@ export const AdminPengajuan: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8]">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8]">
                 <button
                   type="button"
                   onClick={() => setIsConfirmModalOpen(false)}
@@ -646,8 +646,8 @@ export const AdminPengajuan: React.FC = () => {
 
       {/* MODAL TOLAK PENGAJUAN */}
       {isRejectModalOpen && selectedReq && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden text-xs sm:text-sm">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-[#E4ECE8] text-xs sm:text-sm my-auto">
             <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9]">
               <h3 className="text-sm font-bold text-slate-900">
                 Tolak Permohonan Konseling

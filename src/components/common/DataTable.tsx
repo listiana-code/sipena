@@ -210,7 +210,7 @@ export function DataTable<T extends { id?: string | number }>({
     <div className={`flex flex-col bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] overflow-hidden w-full max-w-full min-w-0 ${className}`}>
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 bg-white border-b border-[#E4ECE8]">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 min-w-[220px] max-w-md">
+          <div className="relative flex-1 min-w-0 w-full sm:min-w-[220px] max-w-md">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -269,7 +269,7 @@ export function DataTable<T extends { id?: string | number }>({
           )}
         </div>
 
-        <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-2 self-stretch sm:self-end md:self-auto shrink-0">
           {exportable && (
             <button
               type="button"

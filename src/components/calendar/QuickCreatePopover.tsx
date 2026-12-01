@@ -114,26 +114,33 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50">
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden flex flex-col max-h-[90vh]">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Jadwalkan Sesi Konseling Baru"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 overscroll-contain"
+    >
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden flex flex-col max-h-[90dvh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E4ECE8] bg-[#F7FBF9]">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#1D9B7E]" />
-            <h3 className="text-sm font-bold text-slate-900">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-[#E4ECE8] bg-[#F7FBF9] shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#1D9B7E] shrink-0" />
+            <h3 className="text-sm font-bold text-slate-900 truncate">
               Jadwalkan Sesi Konseling Baru
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] transition-colors cursor-pointer"
+            aria-label="Tutup modal jadwalkan sesi"
+            className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] transition-colors cursor-pointer shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 text-xs sm:text-sm">
           {/* Pegawai */}
           <div>
             <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -228,7 +235,7 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
             <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Metode Konseling
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMetode('online')}
@@ -259,7 +266,7 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
           {/* Field Spesifik Online / Offline */}
           {metode === 'online' ? (
             <div className="space-y-2 p-3.5 bg-[#F7FBF9] rounded-xl border border-[#E4ECE8]">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-xs font-medium text-slate-700">
                   Tautan Video Conference
                 </label>
@@ -288,7 +295,7 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
 
               {/* Input Kantor Mana */}
               <div>
-                <div className="flex items-center justify-between mb-1">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                   <label className="text-xs font-semibold text-slate-700">
                     Kantor Mana
                   </label>
@@ -461,7 +468,7 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
                     onChange={(e) => setOverrideWarnings(e.target.checked)}
                     className="rounded border-amber-400 text-emerald-700 focus:ring-emerald-700"
                   />
-                  <span>Saya memahami bentrok jadwal di atas dan ingin menimpa (Admin Override).</span>
+                  <span>Saya memahami bentrok jadwal di atas dan tetap menjadwalkan (Wewenang Admin).</span>
                 </label>
               )}
             </div>
@@ -475,7 +482,7 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
               onChange={(e) => setNotifyWhatsApp(e.target.checked)}
               className="rounded border-slate-300 text-emerald-700 focus:ring-emerald-700"
             />
-            <span>Kirim notifikasi jadwal resmi otomatis via WhatsApp Fonnte ke Pegawai dan Psikolog</span>
+            <span>Kirim notifikasi jadwal otomatis via WhatsApp ke Pegawai dan Psikolog</span>
           </label>
 
           {formError && (
@@ -487,7 +494,7 @@ export const QuickCreatePopover: React.FC<QuickCreatePopoverProps> = ({
         </form>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#E4ECE8] bg-[#F7FBF9]">
+        <div className="flex flex-wrap items-center justify-end gap-2 px-4 sm:px-5 py-3.5 border-t border-[#E4ECE8] bg-[#F7FBF9] shrink-0">
           <button
             type="button"
             onClick={onClose}

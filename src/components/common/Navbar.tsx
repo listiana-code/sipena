@@ -76,13 +76,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigateProfi
   const roleLabel = ROLE_LABELS[currentUser?.role || 'pegawai'] || currentUser?.role;
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between gap-4 px-3 sm:px-6 bg-white border-b border-[#E4ECE8] select-none shrink-0">
+    <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between gap-4 px-3 sm:px-6 bg-white border-b border-[#E4ECE8] select-none shrink-0">
       {/* Zona Kiri: Toggle Sidebar, Wordmark SAR SIPENA (kembali ke dashboard), dan Lingkup Kerja */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="p-2 rounded-xl text-slate-600 hover:text-emerald-800 hover:bg-[#EFF8F4] transition-colors shrink-0 cursor-pointer"
+          className="p-2.5 sm:p-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-slate-600 hover:text-emerald-800 hover:bg-[#EFF8F4] transition-colors shrink-0 cursor-pointer"
           aria-label="Toggle Sidebar Menu"
           title="Buka atau sembunyikan navigasi"
         >
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigateProfi
                 value={selectedKantorFilter}
                 onChange={(e) => setSelectedKantorFilter(e.target.value)}
                 aria-label="Filter wilayah Kantor SAR"
-                className="bg-transparent text-slate-900 font-semibold text-xs outline-none hover:text-emerald-800 truncate max-w-[240px] py-1"
+                className="bg-transparent text-slate-900 font-semibold text-xs rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-700 hover:text-emerald-800 truncate max-w-[240px] py-1"
                 title="Pilih cakupan Kantor SAR"
               >
                 <option value="semua">Nasional (Semua Kantor SAR)</option>
@@ -151,11 +151,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigateProfi
             href={`https://wa.me/${((typeof window !== 'undefined' ? localStorage.getItem('basarnas_admin_wa') : null) || settings.identitas?.kontak_bantuan || '6281234567890').replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Halo Admin Konseling BASARNAS, saya memerlukan bantuan terkait layanan konseling psikologis.')}`}
             target="_blank"
             rel="noreferrer"
-            className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-emerald-800 hover:bg-[#EFF8F4] transition-colors whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-emerald-800 hover:bg-[#EFF8F4] transition-colors whitespace-nowrap"
             title="Hubungi Admin Konseling via WhatsApp"
+            aria-label="Hubungi Admin Konseling via WhatsApp"
           >
-            <Phone className="h-3.5 w-3.5 text-emerald-700" />
-            <span>Bantuan WA</span>
+            <Phone className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+            <span className="hidden lg:inline">Bantuan WA</span>
           </a>
         )}
 

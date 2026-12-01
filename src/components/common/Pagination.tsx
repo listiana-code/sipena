@@ -73,14 +73,14 @@ export const Pagination: React.FC<PaginationProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-1">
         <button
           type="button"
           onClick={() => onPageChange(1)}
           disabled={currentPage <= 1}
           title="Halaman Pertama"
           aria-label="Halaman Pertama"
-          className="p-1.5 rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
+          className="p-2 sm:p-1.5 min-h-9 min-w-9 sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
         >
           <ChevronsLeft className="h-4 w-4" />
         </button>
@@ -91,7 +91,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage <= 1}
           title="Halaman Sebelumnya"
           aria-label="Halaman Sebelumnya"
-          className="p-1.5 rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
+          className="p-2 sm:p-1.5 min-h-9 min-w-9 sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -133,7 +133,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage >= totalPages}
           title="Halaman Berikutnya"
           aria-label="Halaman Berikutnya"
-          className="p-1.5 rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
+          className="p-2 sm:p-1.5 min-h-9 min-w-9 sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -144,7 +144,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage >= totalPages}
           title="Halaman Terakhir"
           aria-label="Halaman Terakhir"
-          className="p-1.5 rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
+          className="p-2 sm:p-1.5 min-h-9 min-w-9 sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] disabled:opacity-35 disabled:cursor-not-allowed transition-colors text-slate-600"
         >
           <ChevronsRight className="h-4 w-4" />
         </button>
