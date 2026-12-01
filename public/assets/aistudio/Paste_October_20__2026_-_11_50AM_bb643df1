@@ -1,0 +1,233 @@
+Buatkan saya aplikasi web full-stack "Sistem Manajemen Konseling Pegawai BASARNAS" (Badan Nasional Pencarian dan Pertolongan). Tulis semua kode lengkap dan siap dijalankan (bukan potongan, tanpa "TODO", tanpa "implementasi serupa", tanpa "dan seterusnya"), struktur folder rapi, file .env.example, dan README berisi setup lokal serta deploy ke Vercel. Seluruh antarmuka dalam Bahasa Indonesia.
+
+Hasilkan SELURUH proyek sekaligus dalam satu rangkaian jawaban, tanpa tahapan, tanpa berhenti meminta konfirmasi, dan tanpa melewatkan modul apa pun.
+
+## PRINSIP UTAMA: SEMUA DINAMIS (NO-CODE)
+Tidak boleh ada nilai, daftar pilihan, teks, template pesan, aturan, warna tema, atau kredensial yang di-hardcode di kode. Semua disimpan di database dan diubah admin lewat halaman "Pengaturan" tanpa mengubah kode atau redeploy. Kode hanya berisi logika; isi dan aturan berasal dari database. Seed awal hanya berisi nilai default yang bisa diubah/dihapus admin. Perubahan pengaturan berlaku langsung (cache dengan revalidateTag atau TTL pendek, invalidasi saat disimpan).
+
+## 0. KONTEKS
+Dipakai internal Basarnas untuk layanan konseling psikologis pegawai (termasuk personel SAR pascaoperasi). Data SANGAT RAHASIA. Nuansa aplikasi: tenang, bersih, profesional.
+
+## 1. TECH STACK
+- Next.js (App Router) + TypeScript + Tailwind CSS, Route Handlers (Node.js runtime).
+- UI: komponen gaya shadcn/ui (Radix UI), ikon lucide-react, animasi framer-motion, font Plus Jakarta Sans atau Inter lewat next/font, toast sonner, tabel dengan TanStack Table.
+- Supabase: PostgreSQL, Auth, Realtime. Supabase Storage TIDAK dipakai untuk file.
+- File: Google Drive (bagian 4).
+- WhatsApp: Fonnte API, hanya dari server. Ikuti dokumentasi resmi Fonnte (docs.fonnte.com) untuk endpoint dan parameter; jangan menebak.
+- Kalender: FullCalendar (hanya plugin gratis/MIT: daygrid, timegrid, list, multimonth, interaction) dengan UI kustom menyerupai Google Calendar (bagian 6). Mini-kalender memakai react-day-picker atau buatan sendiri.
+- Pratinjau PDF: pdf.js. Crop foto: react-easy-crop. Validasi: zod.
+- Deploy: Vercel; pengingat dan antrean WA lewat /api/cron/reminders dan /api/cron/queue (diamankan CRON_SECRET), dipanggil tiap 5-15 menit oleh Vercel Cron atau cron eksternal.
+
+## 2. DESAIN, TEMA, ANIMASI, DAN PAGINATION
+
+### 2a. Gaya visual (sederhana, rapi, nyaman)
+- Default MODE TERANG. Tersedia mode gelap opsional (tombol sakelar di navbar dan di Profil: Terang / Gelap / Ikuti sistem), pilihan tersimpan per pengguna tanpa kedip saat load (tanpa flash of wrong theme).
+- TANPA warna oranye. Palet default lembut dan tidak mencolok (semua bisa diubah admin dari Pengaturan, disimpan sebagai CSS variables):
+  - Terang: latar #F7F9FB, permukaan/kartu #FFFFFF, border #E5E9EF, teks utama #1F2937, teks sekunder #6B7280, warna utama biru-teal lembut #3F7F93 (hover sedikit lebih gelap), aksen sage #7FA89A, bayangan sangat tipis.
+  - Gelap: latar #0F1720 (bukan hitam pekat), permukaan #17212B, border #26323F, teks #E6EBF0, warna utama #6FB1C4; kontras tetap nyaman dan lolos WCAG AA.
+  - Warna status berupa pastel lembut dengan teks kontras (menunggu: kuning pasir, dikonfirmasi: hijau sage, selesai: biru abu, ditolak/dibatalkan: merah muda redup). Warna event kalender memakai palet pastel yang sama.
+- Tata letak bersih: banyak ruang kosong, sudut membulat 12-16px, kartu datar dengan border tipis, tipografi jelas dengan hierarki ukuran yang konsisten, satu warna utama saja, ikon garis (lucide), tombol utama solid, tombol sekunder outline/ghost. Sidebar kiri ringkas (bisa dilipat, drawer di mobile), navbar atas sederhana berisi pencarian, lonceng, sakelar tema, dan avatar. Dashboard berupa kartu ringkasan sederhana, bukan padat.
+- Responsif penuh (mobile-first), target sentuh minimal 44px, aksesibel (fokus terlihat, label ARIA, navigasi keyboard).
+
+### 2b. Animasi dan efek (halus, tidak berlebihan)
+Gunakan framer-motion dan transisi CSS dengan durasi 150-300ms, easing lembut. Wajib menghormati prefers-reduced-motion (matikan/kurangi animasi) dan ada opsi "Kurangi animasi" di Profil dan Pengaturan. Terapkan pada:
+- Transisi antarhalaman (fade + geser halus) dan animasi masuk bertahap (stagger) untuk kartu dan baris tabel.
+- Skeleton loading berkilau (shimmer) untuk tabel, kartu, kalender, dan viewer; spinner kecil pada tombol saat memproses.
+- Hover/press: kartu terangkat tipis, tombol sedikit menekan (scale 0.98), efek ripple lembut pada tombol utama, garis bawah animasi pada tautan.
+- Modal, dialog, drawer, dropdown, popover: fade + scale/slide halus dengan backdrop blur ringan.
+- Toast masuk-keluar dengan geser, dengan tombol urungkan bila relevan.
+- Lonceng: goyangan singkat dan badge berdenyut lembut saat ada notifikasi baru (Realtime); daftar notifikasi muncul dengan animasi bertahap.
+- Sidebar: lebar menganimasi saat dilipat; indikator menu aktif bergeser halus (layout animation).
+- Kalender: transisi geser saat pindah periode, event muncul dengan fade-in, garis waktu sekarang bergerak halus, efek angkat saat drag, snap halus saat drop.
+- Tab: indikator aktif bergeser (shared layout). Accordion dan collapsible berubah tinggi dengan mulus. Switch/toggle dan checkbox beranimasi. Progress bar dan hitung-angka naik (count-up) pada kartu ringkasan dashboard.
+- Empty state dengan ilustrasi SVG sederhana yang sedikit beranimasi, dan animasi centang sukses setelah aksi penting (konfirmasi, upload).
+- Transisi pergantian tema terang/gelap yang halus.
+Semua pengaturan animasi (aktif/nonaktif global, durasi) ada di Pengaturan > Tampilan.
+
+### 2c. Pagination (WAJIB di semua daftar)
+Buat komponen reusable DataTable + Pagination dan pakai di SEMUA tabel dan daftar: akun pegawai, akun psikolog, pengajuan konseling, sesi lanjutan, rujukan, laporan, riwayat pegawai, riwayat konseling, Aktivitas File, File Saya, riwayat akses file, log WA dan antrean, audit log pengaturan, log perubahan profil, riwayat login, master data, permintaan perubahan data, hasil impor, hasil pencarian kalender, dan daftar notifikasi lengkap.
+Ketentuan:
+- Pagination sisi server (Supabase range + count), bukan memuat semua data. Total data dan jumlah halaman dihitung server.
+- Kontrol: Pertama, Sebelumnya, nomor halaman dengan elipsis, Berikutnya, Terakhir, kotak "Ke halaman", dan pilihan jumlah per halaman (10/25/50/100, default dari Pengaturan). Teks info "Menampilkan 1-10 dari 123 data". Tampilan ringkas (Sebelumnya/Berikutnya + info) di mobile.
+- State halaman, ukuran halaman, pencarian, filter, dan urutan tersimpan di URL (query string) sehingga bisa di-refresh, dibagikan, dan tombol back browser berfungsi. Mengubah filter/pencarian mengembalikan ke halaman 1.
+- Pencarian dengan debounce, pengurutan kolom (klik header), filter berlapis, tombol "Reset filter", penanda filter aktif.
+- Saat berpindah halaman tampilkan skeleton/keep-previous-data dengan animasi halus (tanpa layar kosong berkedip). Prefetch halaman berikutnya.
+- Dropdown lonceng memakai "Muat lebih banyak" (infinite scroll ringan); halaman Notifikasi penuh memakai pagination biasa. Agenda kalender memakai pemuatan bertahap per rentang tanggal.
+- Opsi ekspor mengikuti filter aktif (bukan hanya halaman saat ini). Baris tabel bisa dipilih untuk aksi massal bila relevan.
+- Default ukuran halaman, opsi ukuran, dan gaya (angka/ringkas) dapat diatur di Pengaturan.
+
+## 3. HALAMAN PENGATURAN ADMIN (INTI KEDINAMISAN)
+Menu "Pengaturan" khusus admin dengan tab-tab berikut. Semua berupa form/tabel CRUD di UI, validasi zod, tombol simpan, dan riwayat perubahan (settings_audit_logs: siapa, apa, nilai lama/baru, waktu; nilai rahasia tidak pernah dicatat).
+
+### 3a. Identitas dan Tampilan
+Nama aplikasi, nama instansi, tagline, upload logo dan favicon (kecil, lewat endpoint server), palet warna terang dan gelap (utama, aksen, latar, permukaan, status) dengan pratinjau langsung dan tombol "Reset ke default", mode tema default, font, radius sudut, kepadatan tampilan (nyaman/ringkas), animasi (aktif/kurangi/nonaktif), teks footer, kontak bantuan, teks halaman login/registrasi, teks pengantar pegawai, default jumlah baris per halaman.
+
+### 3b. Master Data (CRUD, urutan bisa diatur, aktif/nonaktif)
+Semua daftar pilihan berasal dari tabel master: kategori keluhan (default: stres pascaoperasi SAR/trauma, beban kerja, masalah keluarga, kecemasan, lainnya), tingkat urgensi (biasa, segera) dengan warna badge, unit kerja, pangkat/golongan, jabatan, spesialisasi psikolog, jenis riwayat pegawai, metode sesi (online/offline) beserta field khusus (online: platform Meet/Zoom/lainnya + link; offline: lokasi, gedung, lantai, ruangan), master lokasi opsional, jenis laporan, jenis rujukan, label dan warna status.
+
+### 3c. Form Builder (Field Kustom)
+Tambah, ubah, urutkan (drag), hapus field pada: (1) form pengajuan konseling, (2) form registrasi/profil pegawai (termasuk kontak darurat dan preferensi konseling), (3) form profil psikolog (termasuk STR/SIP, pengalaman). Tipe: teks, paragraf, angka, tanggal, pilihan tunggal, pilihan ganda, checkbox, upload file. Atur label, placeholder, wajib, opsi, visibilitas per role, dan boleh-diedit-sendiri. Tabel field_definitions; jawaban di kolom jsonb custom_data. Form dirender dinamis dan tampil di detail dan riwayat.
+
+### 3d. Aturan Bisnis
+Registrasi pegawai perlu persetujuan admin (on/off), usulan rujukan dan sesi lanjutan psikolog perlu persetujuan admin (on/off), catatan psikolog tampil ke pegawai secara default (on/off), durasi default sesi, jam operasional dan hari kerja, jeda minimal antar sesi, batas pengajuan aktif per pegawai, minimal hari sebelum pengajuan, zona waktu (default Asia/Jakarta), format tanggal, tipe dan ukuran file (maks 4 MB karena batas Vercel), blocked_dates.
+Pengaturan file: izin unduh per role dan jenis file, watermark viewer on/off dan formatnya, role yang boleh melihat Riwayat Akses, retensi log akses, ambang akses mencurigakan, blokir klik kanan/cetak di viewer (pencegahan ringan).
+Pengaturan akun: field yang boleh diedit sendiri per role, perubahan data (nama, NIP, unit kerja) perlu persetujuan atau tidak, foto profil (diizinkan/wajib, tipe, maks 1 MB), kebijakan password (panjang, huruf besar, angka, simbol, masa berlaku), wajib ganti password login pertama, batas login gagal dan lama kunci, masa berlaku dan batas percobaan OTP WA, peringatan login perangkat baru, daftar event notifikasi "wajib".
+Pengaturan kalender: lihat bagian 6.
+
+### 3e. Notifikasi dan Template WhatsApp
+- Tabel notification_events: registrasi_baru, akun_disetujui, pengajuan_dibuat, sesi_dikonfirmasi_pegawai, sesi_dikonfirmasi_psikolog, pengajuan_ditolak, jadwal_diubah, jadwal_dibatalkan, rujukan_diterbitkan, rujukan_diusulkan, sesi_lanjutan_disetujui, sesi_lanjutan_diusulkan, laporan_diunggah, file_diunggah, akses_file_mencurigakan, pengingat, profil_diubah, perubahan_data_diajukan, perubahan_data_disetujui, perubahan_data_ditolak, password_diubah, login_perangkat_baru, nomor_wa_diverifikasi, ketersediaan_diubah, dst. Per event admin mengatur: lonceng, WhatsApp, email on/off, penerima (pegawai/psikolog/admin), tandai "wajib", dan template.
+- Template WA dan lonceng diedit di UI dengan placeholder {{nama_pegawai}}, {{nama_psikolog}}, {{tanggal}}, {{jam_mulai}}, {{jam_selesai}}, {{metode}}, {{link_meeting}}, {{lokasi}}, {{gedung}}, {{lantai}}, {{ruangan}}, {{unit_kerja}}, {{kategori_keluhan}}, {{nama_aplikasi}}, {{link_aplikasi}}, plus field kustom. Ada daftar placeholder, pratinjau data contoh, tombol "Reset ke default", dan blok kondisional {{#online}}...{{/online}} dan {{#offline}}...{{/offline}}.
+- Aturan pengingat dinamis (reminder_rules): tambah/ubah/hapus (mis. 24 jam, 1 jam, 3 hari sebelum; satuan menit/jam/hari), penerima, template. Pencatatan lewat reminder_logs (session_id, rule_id, penerima, waktu kirim) agar tidak dobel, BUKAN flag di tabel sessions.
+- Log WA (wa_logs dan wa_queue) dengan filter, pagination, dan tombol "Kirim ulang" untuk yang gagal.
+- Pesan WA tidak boleh memuat isi catatan, diagnosis, atau isi file; hanya info pembaruan dan arahan login (dikunci sistem).
+
+### 3f. Integrasi dan Kredensial
+Menu Pengaturan > Integrasi berisi kartu per layanan, masing-masing: toggle aktif, form konfigurasi, indikator status (Terhubung / Belum dikonfigurasi / Error + pesan error + waktu cek terakhir), tombol "Tes Koneksi", tombol "Simpan". Kredensial disimpan di integration_secrets terenkripsi AES-256-GCM (kunci ENCRYPTION_KEY di env), tampil masked (••••••ab12), tidak pernah dikirim utuh ke client, field kosong saat simpan berarti "tidak diubah". Env hanya fallback awal.
+
+**Kartu 1 WhatsApp (Fonnte):** token device (masked), token akun (opsional), Base URL (default https://api.fonnte.com), kode negara (62), delay antar pesan (rentang acak mis. 5-15 detik), efek mengetik, retry dan jeda, jam kirim yang diizinkan (mis. 06.00-21.00; non-urgent di luar jam ditunda), batas pesan per menit/jam, nomor admin penerima notifikasi internal, mode uji/sandbox (semua WA dialihkan ke satu nomor tes). Fitur: Tes Koneksi (status, nomor pengirim, paket, kuota), Kirim WA Tes, validasi nomor terdaftar WhatsApp (termasuk saat akun dibuat), Hubungkan device (QR/instruksi) dan Disconnect, webhook /api/webhooks/fonnte (secret acak yang bisa digenerate ulang; URL ditampilkan untuk disalin) yang memperbarui wa_logs, antrean wa_queue (target, pesan, status, percobaan, dijadwalkan_pada, error) diproses cron.
+
+**Kartu 2 Google Drive:** Client ID, Client Secret, Refresh Token (masked), Folder ID induk, nama subfolder (Rujukan, Laporan, Avatar, Arsip), opsi saat hapus (pindah Arsip/hapus permanen). Fitur: "Hubungkan Akun Google" (OAuth2 dalam aplikasi, redirect URI ditampilkan, refresh token tersimpan terenkripsi otomatis), Tes Koneksi (akses folder + tulis/hapus file uji), nama akun terhubung, penggunaan penyimpanan, "Putuskan koneksi", peringatan bila folder dibagikan ke "anyone with the link".
+
+**Kartu 3 Link Meeting Otomatis (opsional):** Google Meet via Google Calendar API (conferenceData) dengan akun Google instansi, tombol "Buat link Meet otomatis" selain input manual; Zoom via Server-to-Server OAuth (Account ID, Client ID, Client Secret masked), tombol "Buat meeting Zoom otomatis"; platform default atau "hanya manual"; Tes Koneksi; jadwal diubah/dibatalkan ikut memperbarui/menghapus meeting otomatis.
+
+**Kartu 4 Email (opsional):** SMTP (host, port, user, password masked, pengirim, TLS) atau Resend/SendGrid (API key); tes kirim; per event dipilih apakah juga via email atau sebagai cadangan bila WA gagal setelah semua retry.
+
+**Kartu 5 Status Sistem dan Cron:** lampu kesehatan (Supabase, Fonnte, Google Drive, Meet/Zoom, Email); status cron (eksekusi terakhir, jumlah pengingat terkirim, error terakhir, tabel cron_runs), tombol "Jalankan pengingat sekarang", peringatan bila cron tidak berjalan lebih dari X menit; CRON_SECRET hanya tampil "terset/belum"; API key internal (opsional) buat/cabut.
+
+Keamanan integrasi: hanya admin (server dan RLS), rahasia tidak masuk log/response/error, rate limit tombol tes, tes koneksi dan WA tes dicatat di audit log.
+
+### 3g. Teks Antarmuka
+Tabel app_texts (key, nilai): judul halaman, label menu/tombol, empty state, toast, teks bantuan, penjelasan privasi, diedit admin. Komponen membaca lewat t('key') dengan default dari seed.
+
+### 3h. Hak Akses Menu
+Tabel role_permissions: aktif/nonaktifkan fitur/menu per role, izin file per jenis (lihat/unduh), siapa boleh melihat Riwayat Akses file. Tiga role tetap (admin, pegawai, psikolog), izin fitur ditegakkan di server dan RLS.
+
+### 3i. Impor/Ekspor
+Impor pegawai dan psikolog massal dari CSV/Excel (template unduhan, pratinjau validasi berpagination). Ekspor data (riwayat, sesi, log WA, log akses file, log perubahan profil) ke CSV/Excel dengan filter, hanya admin, dicatat di audit log.
+
+## 4. PENYIMPANAN FILE DI GOOGLE DRIVE (WAJIB, agar data tidak bocor)
+- Semua file (surat rujukan, laporan, foto profil, upload field kustom) disimpan di folder privat Google Drive instansi, BUKAN Supabase Storage dan BUKAN link publik.
+- googleapis di server dengan OAuth2 refresh token akun Google instansi (scope drive.file), kredensial dari pengaturan terenkripsi. lib/googleDrive.ts: uploadFile, getFileStream, deleteFile; subfolder otomatis per jenis.
+- File TIDAK PERNAH dibagikan publik. DB hanya menyimpan drive_file_id, nama, mime, ukuran, jenis, pengunggah, keterkaitan. Link Drive tidak pernah tampil ke user.
+- Akses lewat /api/files/[id]: cek login dan hak per role (admin semua; psikolog hanya laporan miliknya dan rujukan pegawai yang ditanganinya; pegawai hanya rujukan miliknya yang sudah diterbitkan; foto profil sesuai aturan), lalu stream dari Drive. Pengguna tidak butuh akun Google.
+- Validasi tipe dan ukuran sesuai Pengaturan (default PDF/JPG/PNG, maks 4 MB), cek mime di server. Saat record dihapus, file dipindah ke Arsip atau dihapus sesuai pengaturan.
+
+### 4b. Viewer file saat diklik
+Nama file di semua halaman berupa tautan yang membuka viewer di dalam aplikasi (modal besar animasi halus atau halaman /file/[id]) tanpa link Drive: pratinjau PDF (navigasi halaman, zoom) dan gambar (zoom); panel detail (nama, jenis, ukuran, pengunggah, tanggal, keterkaitan); tombol "Unduh" hanya jika diizinkan; watermark dinamis (nama, role, tanggal-jam) bisa diatur; endpoint /api/files/[id]?mode=preview|download dengan Content-Disposition inline/attachment, Cache-Control: no-store, X-Content-Type-Options: nosniff, cek akses tiap permintaan, pesan ramah bila tidak ada/ditolak; blob hanya hidup selama modal terbuka; peringatan bahwa file rahasia dan setiap akses tercatat.
+
+### 4c. Riwayat file masuk dan keluar
+Tab "Riwayat Akses" di viewer (admin; role lain sesuai pengaturan), kronologis dan berpagination: file masuk (diunggah siapa, kapan, role, record terkait), file keluar (dilihat/diunduh siapa, kapan, role), aksi lain (diganti, diarsipkan, dihapus, akses ditolak). Tabel file_access_logs: id, file_id, user_id, role, aksi [unggah, lihat, unduh, ganti, arsip, hapus, ditolak], ip_address, user_agent, created_at. Satu entri "lihat" per sesi pembukaan. Log dihapus otomatis sesuai retensi.
+
+### 4d. Aktivitas File (admin) dan File Saya (psikolog, pegawai)
+Admin: tabel seluruh aktivitas (waktu, nama file klik-ke-viewer, aksi, pengguna, role, pegawai terkait, IP) dengan filter (tanggal, aksi masuk/keluar, pengguna, role, jenis), pencarian, pagination, kartu ringkasan (diunggah hari ini, dilihat/diunduh hari ini, akses ditolak, pengguna paling aktif), ekspor, dan penanda pola mencurigakan yang memicu event akses_file_mencurigakan. Psikolog dan pegawai: "File Saya" berisi file yang berhak diakses beserta riwayat unggahan sendiri.
+
+## 5. ROLE
+admin, pegawai, psikolog. Supabase Auth + tabel profiles. RLS ketat di semua tabel. Middleware melindungi /admin/*, /psikolog/*, /pegawai/*. Redirect sesuai role setelah login.
+
+## 6. KALENDER GAYA GOOGLE CALENDAR (admin, psikolog, pegawai)
+Satu komponen bersama SchedulerCalendar, semirip mungkin dengan Google Calendar, dipakai di /admin/kalender, /psikolog/kalender, /pegawai/kalender dengan data dan izin sesuai role. Warna mengikuti tema lembut bagian 2 dan semua label/warna/default dinamis.
+
+### 6a. Layout
+- Header: hamburger (buka/tutup sidebar), tombol "Hari Ini", panah sebelum/berikut, judul periode yang bisa diklik untuk pemilih tanggal, pencarian sesi (nama pegawai/psikolog/kode), dropdown tampilan, ikon pengaturan tampilan.
+- Sidebar kiri (bisa dilipat, drawer di mobile): tombol "+ Buat" (admin: jadwalkan sesi; psikolog: usul sesi lanjutan/blokir waktu; pegawai: ajukan sesi); mini-kalender dengan penanda hari bersesi, hari ini ditandai, klik melompat, minggu terpilih tersorot; daftar psikolog dengan kotak centang berwarna untuk menampilkan/menyembunyikan jadwal tiap psikolog (admin) plus "Tampilkan/Sembunyikan semua" (psikolog dan pegawai melihat kalender sendiri plus lapisan hari libur/blocked_dates); filter status, metode, jenis sesi, pegawai (autocomplete untuk admin dan psikolog); legenda warna status.
+- Mobile: default tampilan Jadwal atau 3 Hari, sidebar jadi drawer, "+ Buat" jadi tombol melayang.
+
+### 6b. Tampilan
+Hari, Minggu, 4 Hari (3 hari di mobile), Bulan, Tahun (multi-bulan; klik hari melompat ke Hari), dan Jadwal/Agenda (daftar per tanggal, dimuat bertahap). Grid waktu: kolom jam sesuai zona waktu, area "sepanjang hari" untuk hari libur dan blocked_dates, garis merah waktu sekarang, kolom hari ini tersorot, auto-scroll ke jam kerja, nomor pekan opsional. Event bertumpuk dirender berdampingan seperti Google Calendar. Bulan: maksimal beberapa event per sel lalu "+N lainnya" membuka popover; hari di luar bulan pudar; klik angka tanggal membuka Hari. Chip event: jam, judul ringkas (mis. "Konseling: Nama Pegawai"), ikon metode (kamera online, pin offline), warna sesuai status atau psikolog (dipilih admin). Menunggu konfirmasi: garis putus-putus/transparan; selesai: pudar; dibatalkan: tercoret (bisa disembunyikan). Tooltip hover, transisi halus antar periode.
+
+### 6c. Interaksi
+- Klik event membuka popover gaya Google (judul, tanggal-jam, metode, link Meet/Zoom yang bisa diklik atau lokasi-gedung-lantai-ruangan, pegawai, psikolog, status, tombol ikon lihat detail/edit/batalkan sesuai izin); "Lihat detail" membuka panel penuh (catatan, rujukan, file sesuai hak akses).
+- Admin: klik/seret slot kosong untuk membuat sesi (popover cepat: pegawai, psikolog, metode, durasi, lalu "Opsi lainnya"); drag and drop memindah jadwal; tarik tepi bawah mengubah durasi. Setiap perubahan memvalidasi bentrok psikolog dan pegawai, jam operasional, blocked_dates, cuti psikolog, jeda minimal; dialog konfirmasi dengan opsi "Kirim notifikasi perubahan jadwal" (event jadwal_diubah) dan toast "Urungkan". Admin dapat menimpa peringatan dengan konfirmasi eksplisit.
+- Psikolog: hanya sesi miliknya; buka detail, tandai selesai, tulis catatan, usul sesi lanjutan dari popover; tidak bisa memindah jadwal (usulan masuk ke admin); bisa membuat blokir waktu/cuti.
+- Pegawai: hanya sesi miliknya (read-only); "+ Buat" menuju form pengajuan dengan tanggal/jam terisi dari slot; slot di luar jam operasional, blocked_dates, atau terlalu dekat tampil abu-abu dan tak bisa dipilih.
+- Pintasan keyboard seperti Google Calendar: d, w, m, y, a, t, j/n, k/p, c, /, Esc, ? (bantuan); bisa dimatikan di Profil. Swipe kiri-kanan di mobile. Cetak rapi dan ekspor .ics; tautan langganan ICS pribadi (token acak yang bisa direset; hanya judul netral, jam, lokasi/link, tanpa catatan atau keluhan) bila diaktifkan.
+- Realtime lewat Supabase Realtime: perubahan jadwal muncul di kalender psikolog dan pegawai tanpa refresh, dengan toast singkat. Skeleton loading, empty state, error ramah.
+
+### 6d. Pengaturan Kalender (dinamis)
+Jam awal/akhir grid, jam auto-scroll, interval slot (15/30/60), awal pekan, tampilan default per role, skema warna (per status/psikolog) dan palet, tampilkan akhir pekan, nomor pekan, sesi dibatalkan, izinkan drag/resize (admin), langganan ICS, apakah pegawai boleh melihat nama psikolog. Pengguna dapat menimpa sebagian lewat Profil > Preferensi Tampilan.
+
+### 6e. Data kalender
+Endpoint /api/calendar/events?start=&end=&filters mengembalikan event sesuai role dan RLS (hanya field yang berhak), ditambah blocked_dates, cuti psikolog, dan ketersediaan psikolog sebagai latar arsir tipis untuk admin. Event memuat id, judul, waktu ISO berzona, status, metode, warna, dan flag izin (bisa edit, bisa pindah).
+
+## 7. PENGATURAN PROFIL (PEGAWAI, PSIKOLOG, ADMIN)
+Menu "Profil Saya" di sidebar dan dropdown avatar. Halaman /pegawai/profil, /psikolog/profil, /admin/profil memakai komponen bersama ProfileSettings dengan tab sesuai role; semua label dan aturan dinamis.
+- **Data Pribadi:** edit nama, email, no WA, field kustom yang boleh diedit sendiri. Pegawai: NIP, pangkat/golongan, jabatan, unit kerja bisa diedit atau dikunci; bila dikunci ada tombol "Ajukan Perubahan Data" ke admin (menunggu/disetujui/ditolak, dengan lonceng dan WA). Psikolog: spesialisasi, bio, STR/SIP, pengalaman (bio dan spesialisasi bisa ditampilkan ke pegawai sesuai pengaturan). Foto profil JPG/PNG disimpan di Drive privat (jenis "avatar") dan ditampilkan lewat /api/files/[id], crop persegi, tombol hapus, fallback inisial.
+- **Keamanan Akun:** ganti password (lama, baru, konfirmasi, indikator kekuatan, kebijakan dari Pengaturan); ganti email dengan verifikasi ke email baru; ganti no WA dengan OTP 6 digit via Fonnte (OTP disimpan sebagai hash, masa berlaku dan batas percobaan dari Pengaturan; nomor lama tetap dipakai sampai nomor baru terverifikasi); daftar sesi login aktif dengan "Keluar dari perangkat ini" dan "Keluar dari semua perangkat"; riwayat login (berhasil/gagal, waktu, IP; berpagination) dan peringatan login perangkat baru; penegakan wajib ganti password, masa berlaku password, dan kunci akun sementara.
+- **Preferensi Notifikasi:** per event pengguna mengatur lonceng dan WA untuk dirinya; event "wajib" terkunci dengan keterangan; jam tenang pribadi untuk WA non-urgent (dibatasi jam kirim global); tombol "Kirim WA tes ke nomor saya" (rate limit). notify() wajib membaca preferensi ini sambil menghormati event wajib.
+- **Preferensi Tampilan:** mode terang/gelap/ikuti sistem, kurangi animasi, zona waktu tampilan, format tanggal/jam, tampilan awal kalender, awal pekan, pintasan keyboard on/off, jumlah baris per halaman.
+- **Khusus Psikolog (Ketersediaan dan Cuti):** jadwal mingguan (hari, rentang jam, boleh lebih dari satu rentang), metode yang dilayani, maks sesi per hari; cuti/blokir tanggal pribadi yang tampil di kalender psikolog dan admin; dropdown pilih psikolog di sisi admin menampilkan penanda tersedia/tidak dan peringatan bentrok (admin bisa menimpa dengan konfirmasi); perubahan ketersediaan yang bentrok dengan sesi terjadwal memicu peringatan dan notifikasi ke admin; admin mengatur apakah psikolog boleh mengatur sendiri, batas minimal pemberitahuan cuti, default jam kerja.
+- **Khusus Pegawai:** kontak darurat dan preferensi konseling (metode favorit, jam nyaman) sebagai field dinamis Form Builder, hanya terlihat admin dan psikolog yang menangani.
+- **Privasi dan Data Saya:** penjelasan data yang tersimpan dan siapa yang dapat melihat (dari app_texts); tombol "Ajukan Penghapusan/Penonaktifan Akun" ke admin (data konseling tidak dihapus otomatis, mengikuti retensi).
+- **Audit:** profile_change_logs (user_id, field, nilai lama, nilai baru kecuali rahasia, diubah_oleh, waktu, IP), dilihat admin per pengguna.
+- **Admin mengelola profil pengguna:** di detail pegawai/psikolog admin dapat melihat/mengubah profil, reset password, buka kunci akun, keluarkan semua sesi login, melihat log perubahan dan riwayat login, serta memproses permintaan perubahan data dan penghapusan akun. Admin punya Profil Saya versi sederhana.
+
+## 8. FITUR ADMIN
+1. CRUD akun Pegawai dan Psikolog (field standar + kustom; aktif/nonaktif), approve/reject registrasi, reset password.
+2. Konfirmasi/tolak pengajuan konseling. Saat konfirmasi tentukan: metode, tanggal, jam mulai/selesai, online -> platform dan link Meet/Zoom (manual atau otomatis), offline -> lokasi, gedung, lantai, ruangan, dan pilih psikolog (dropdown dengan penanda ketersediaan). Setelah dikonfirmasi tugas masuk ke psikolog.
+3. Surat Rujukan: admin membuat surat di luar aplikasi lalu upload manual ke Google Drive untuk pegawai tertentu; menyetujui/menolak usulan rujukan psikolog; file klik-ke-viewer.
+4. Menjadwalkan sesi manual (juga dari kalender).
+5. Halaman "Sesi Lanjutan": daftar kebutuhan (usulan psikolog atau input admin); setujui/tolak dan jadwalkan.
+6. Kalender gaya Google Calendar (bagian 6) berisi semua sesi.
+7. Laporan psikolog (daftar berpagination, klik viewer, unduh bila diizinkan).
+8. Riwayat pegawai: lihat seluruh riwayat dan tambah riwayat manual (jenis dari master).
+9. Dashboard sederhana: kartu ringkasan (pengajuan menunggu, sesi hari ini, sesi lanjutan menunggu, rujukan menunggu, registrasi menunggu, perubahan data menunggu, aktivitas file hari ini) dengan count-up dan daftar singkat "perlu tindakan".
+10. Aktivitas File, Pengaturan, audit log, log WA, log perubahan profil, Profil Saya.
+
+## 9. FITUR PSIKOLOG
+1. Daftar tugas/sesi dari admin beserta info pegawai (nama, unit, jabatan, kontak, kategori dan keluhan, field kustom, riwayat singkat).
+2. Kalender pribadi gaya Google Calendar.
+3. Mengusulkan Surat Rujukan (menunggu konfirmasi admin bila aturan aktif).
+4. Catatan setelah sesi selesai ("Tandai Selesai" lalu form catatan; tampil ke pegawai sesuai pengaturan).
+5. Mengusulkan Sesi Lanjutan (menunggu konfirmasi admin bila aturan aktif).
+6. Upload Laporan (judul, deskripsi, jenis, sesi terkait, file) ke Drive, tampil untuk admin, klik viewer.
+7. Riwayat pegawai yang ditanganinya.
+8. File Saya dan Profil Saya (termasuk ketersediaan dan cuti).
+
+## 10. FITUR PEGAWAI
+1. Registrasi mandiri (form dinamis), menunggu konfirmasi admin bila aturan aktif.
+2. Mengajukan sesi (form dinamis): tanggal, jam diinginkan, metode, kategori keluhan, urgensi, deskripsi, field kustom; validasi jam operasional, blocked_dates, batas pengajuan.
+3. Riwayat dan status pengajuan (berpagination).
+4. Kalender pribadi gaya Google Calendar (read-only).
+5. Status sesi lanjutan.
+6. Catatan psikolog (hanya yang visible_to_pegawai).
+7. Rujukan: daftar, klik surat untuk viewer, unduh bila diizinkan.
+8. File Saya dan Profil Saya.
+
+## 11. NOTIFIKASI
+- Lonceng in-app: tabel notifications, ikon lonceng dengan badge dan animasi, dropdown dengan "Muat lebih banyak", tandai dibaca/semua dibaca, halaman Notifikasi penuh berpagination, Supabase Realtime. Notifikasi file membuka viewer; notifikasi sesi membuka detail atau kalender di tanggal tersebut.
+- WhatsApp Fonnte (WAJIB): lib/fonnte.ts (sendWhatsApp) dengan error handling, retry, log wa_logs, normalisasi nomor ke 62xxxxxxxxxx, konfigurasi dari Integrasi. Semua pengiriman lewat satu dispatcher notify(eventKey, context) yang membaca konfigurasi event dan preferensi pengguna, merender template, lalu mengirim lonceng, WA (lewat wa_queue), dan/atau email. Event default:
+  1. Pegawai daftar -> WA ke pegawai (diterima, menunggu konfirmasi).
+  2. Akun disetujui -> WA ke pegawai.
+  3. Pengajuan sesi -> WA ke pegawai.
+  4. Sesi dikonfirmasi -> WA ke PEGAWAI: tanggal, jam, metode, link atau lokasi-gedung-lantai-ruangan, nama psikolog.
+  5. Sesi dikonfirmasi -> WA ke PSIKOLOG: jadwal dan info pegawai (nama, unit, jabatan, kategori keluhan, metode, link/lokasi).
+  6. Ditolak, jadwal diubah (termasuk drag and drop), atau dibatalkan -> WA ke pihak terkait.
+  7. Rujukan diterbitkan dan sesi lanjutan disetujui -> WA ke pegawai; usulan rujukan/sesi lanjutan psikolog -> WA ke admin.
+  8. File diunggah -> info file baru dan arahan login tanpa isi file; akses file mencurigakan -> lonceng dan WA ke admin.
+  9. Event profil: perubahan data diajukan/disetujui/ditolak, password diubah, login perangkat baru, nomor WA terverifikasi, ketersediaan diubah.
+  10. Pengingat otomatis sesuai reminder_rules (default H-24 jam dan H-1 jam) -> WA ke pegawai DAN psikolog, zona waktu dari pengaturan.
+
+## 12. SKEMA DATABASE (SQL migration lengkap + RLS + seed default + seed admin pertama)
+Tabel inti: profiles (custom_data jsonb, foto_file_id, bio, preferensi_tampilan jsonb, no_wa_terverifikasi, wajib_ganti_password, password_diubah_pada, terkunci_sampai, ics_token), counseling_requests (custom_data jsonb), sessions, session_notes, followup_requests, referrals, reports, employee_histories, notifications, wa_logs, wa_queue, files (id, drive_file_id, nama_file, mime_type, ukuran, jenis, diunggah_oleh, terkait_tipe, terkait_id, created_at), file_access_logs. referrals.file_id dan reports.file_id mereferensikan files.
+Tabel dinamis: app_settings (key, value jsonb), app_texts, master_data (type, kode, label, warna, urutan, aktif) atau tabel master terpisah, master_locations, field_definitions, notification_events, reminder_rules, reminder_logs, blocked_dates, role_permissions, integration_secrets (provider, key, value_encrypted, updated_by, updated_at), integration_configs (provider, config jsonb, aktif, status_terakhir, pesan_error_terakhir, dicek_pada), cron_runs, settings_audit_logs.
+Tabel profil: user_notification_preferences, psikolog_availability, psikolog_time_off, profile_change_requests, profile_change_logs, login_history, user_sessions, wa_otp (kode_hash), account_deletion_requests.
+Pengaturan tema/palet, animasi, pagination, watermark, retensi, ambang peringatan, kebijakan password, OTP, kalender, dan event wajib disimpan di app_settings. Seed semua provider integrasi nonaktif.
+Jangan pakai enum Postgres untuk nilai yang bisa diubah admin; pakai referensi ke tabel master. Status alur inti (menunggu/dikonfirmasi/ditolak/selesai/dibatalkan) tetap kode tetap, label dan warnanya dinamis. Tambahkan indeks (sessions: psikolog_id, pegawai_id, tanggal, status; tabel log: created_at, user_id) untuk pagination cepat, dan cek bentrok jadwal di server.
+RLS: pegawai hanya data sendiri; psikolog hanya pegawai yang ditanganinya; admin semua; pengguna hanya mengubah baris profil miliknya; kolom sensitif (role, status, NIP bila dikunci) hanya oleh admin atau proses persetujuan di server.
+
+## 13. KEAMANAN
+- SUPABASE_SERVICE_ROLE_KEY, ENCRYPTION_KEY, CRON_SECRET hanya di env server; token Fonnte, kredensial Google, Zoom, dan Email terenkripsi di database.
+- Halaman dan endpoint Pengaturan hanya admin (server dan RLS). Validasi zod dan cek role di server pada setiap aksi sensitif, termasuk drag and drop kalender.
+- Sanitasi template dan HTML teks kustom (cegah XSS dan injeksi template). Header keamanan. Rate limit pada login, OTP, endpoint file, tombol tes integrasi, dan WA tes.
+- UI responsif, loading state, empty state, toast, dialog konfirmasi hapus.
+
+## 14. ENV (.env.example)
+Hanya: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ENCRYPTION_KEY, CRON_SECRET, NEXT_PUBLIC_APP_URL. Kredensial Fonnte, Google, Zoom, dan Email diisi lewat halaman Integrasi (opsional fallback env: FONNTE_TOKEN, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, GOOGLE_DRIVE_FOLDER_ID).
+
+## 15. OUTPUT (SATU HASIL UTUH)
+Tampilkan setiap file dengan judul path-nya (contoh: `lib/fonnte.ts`) diikuti kode lengkapnya, dengan urutan:
+1. Struktur folder proyek lengkap.
+2. SQL migration lengkap + RLS + seed default (admin pertama, master data, event notifikasi, template WA, aturan pengingat, teks antarmuka, izin role, pengaturan tema/kalender/profil/pagination).
+3. Seluruh kode: lib (googleDrive.ts, fonnte.ts, notify dispatcher, template renderer, settings loader dengan cache, enkripsi AES-256-GCM, pencatat log akses file, pemeriksa bentrok jadwal, generator ICS, helper pagination server), API routes (webhook Fonnte, cron reminders dan queue, /api/files/[id], /api/calendar/events, pengaturan, integrasi, profil, OTP WA, preferensi, ketersediaan, sesi login, perubahan data), komponen (ThemeProvider dan sakelar tema, DataTable, Pagination, PageTransition, Skeleton, EmptyState, SchedulerCalendar beserta MiniCalendar, CalendarSidebar, EventPopover, QuickCreatePopover, FileViewer, FileActivityTable, form dinamis, ProfileSettings, AvatarUploader, PasswordForm, WaVerificationDialog, NotificationPreferences, AvailabilityEditor, TimeOffManager, NotificationBell), halaman per role, halaman Pengaturan + Integrasi lengkap, middleware, vercel.json, package.json, konfigurasi Tailwind (CSS variables tema terang/gelap) dan TypeScript.
+4. README: setup Supabase; Google Cloud (aktifkan Drive API dan Calendar API, buat OAuth Client, isi redirect URI dari halaman Integrasi); folder Drive privat; Zoom Server-to-Server OAuth app; token Fonnte, koneksi device WhatsApp, dan webhook di dashboard Fonnte; deploy ke Vercel; cara memakai Pengaturan, Status Sistem, Aktivitas File, dan kalender; cara mengetes pengingat.
+Pastikan kode konsisten antar file (nama tabel, kolom, tipe, import cocok), bisa dijalankan dengan `npm install` lalu `npm run dev`, dan tidak ada nilai yang di-hardcode di luar seed default.

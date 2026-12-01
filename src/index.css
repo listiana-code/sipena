@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Nonaktifkan dark mode otomatis agar konsisten pada mode terang institusional */
+@variant dark (&:where(.enable-dark-mode-never, .enable-dark-mode-never *));
+
+@theme {
+  --color-emerald-50: #EAF7F2;
+  --color-emerald-100: #D4EFE4;
+  --color-emerald-200: #BCE5D4;
+  --color-emerald-300: #93D9BE;
+  --color-emerald-400: #5ECBA4;
+  --color-emerald-500: #2CC2A0;
+  --color-emerald-600: #23B091;
+  --color-emerald-700: #1D9B7E;
+  --color-emerald-800: #157D65;
+  --color-emerald-900: #0F5E4C;
+  --color-emerald-950: #093E32;
+}
+
+@layer base {
+  :root, html, body {
+    --bg-main: #F4F8F6;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F2F7F5;
+    --border-color: #E4ECE8;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --primary-color: #1D9B7E;
+    --primary-hover: #157D65;
+    --accent-color: #23B091;
+    --app-radius: 12px;
+    color-scheme: light !important;
+  }
+
+  body {
+    background-color: #F4F8F6 !important;
+    color: #0F172A !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #D4EFE4;
+    color: #093E32;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #CFDCD6 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #CFDCD6;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #9DC3B3;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #1D9B7E;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

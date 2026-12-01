@@ -1,0 +1,7 @@
+{
+  "name": "Sistem Konseling Pegawai BASARNAS",
+  "description": "Sistem Manajemen Konseling Pegawai BASARNAS (Badan Nasional Pencarian dan Pertolongan) - Platform layanan konseling psikologis internal dinamis, rahasia, dan terintegrasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
