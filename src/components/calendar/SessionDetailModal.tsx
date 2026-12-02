@@ -118,20 +118,22 @@ export const SessionDetailModal: React.FC<SessionDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 overflow-y-auto">
-      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden flex flex-col max-h-[94vh] my-auto">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden flex flex-col max-h-[94dvh] my-auto">
         
         {/* HEADER LEMBAR RESMI */}
-        <div className="bg-[#12382F] text-white p-5 sm:p-6 relative">
+        <div className="bg-[#12382F] text-white p-4 sm:p-6 relative">
           <button
+            type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
+            aria-label="Tutup rincian sesi"
+            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             title="Tutup Modal"
           >
             <X className="h-5 w-5" />
           </button>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-12">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-md bg-[#EA580C] text-[10px] font-extrabold tracking-wider uppercase text-white shadow-xs">
@@ -479,7 +481,7 @@ export const SessionDetailModal: React.FC<SessionDetailModalProps> = ({
           {/* TAB 3: HASIL ASESMEN & CATATAN PSIKOLOG */}
           {activeTab === 'laporan' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h4 className="text-sm font-bold text-slate-900">
                     Laporan Asesmen & Evaluasi Klinis Psikolog
@@ -593,7 +595,7 @@ export const SessionDetailModal: React.FC<SessionDetailModalProps> = ({
 
         {/* FOOTER ACTIONS */}
         <div className="flex flex-wrap items-center justify-between p-4 sm:p-5 border-t border-[#E4ECE8] bg-[#F7FBF9] gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handlePrint}
@@ -613,7 +615,7 @@ export const SessionDetailModal: React.FC<SessionDetailModalProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Super Admin & Admin can confirm pending schedule */}
             {['super_admin', 'admin', 'admin_kantor', 'admin_biro'].includes(currentUserRole) && session.status === 'menunggu_konfirmasi' && onConfirmSession && (
               <button

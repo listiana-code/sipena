@@ -725,7 +725,7 @@ export const LaporanModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8] shrink-0">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#E4ECE8] shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsFormModalOpen(false)}
@@ -749,17 +749,17 @@ export const LaporanModule: React.FC = () => {
       {/* MODAL LEMBAR LAPORAN RESMI BASARNAS (DIBACA ADMIN & PSIKOLOG) */}
       {/* ==================================================================== */}
       {isPreviewModalOpen && selectedReport && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50">
-          <div className="w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-xl border border-[#E4ECE8] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 overscroll-contain">
+          <div className="w-full max-w-4xl max-h-[92dvh] bg-white rounded-2xl shadow-xl border border-[#E4ECE8] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Topbar Actions */}
-            <div className="p-3 sm:p-4 bg-[#12382F] border-b border-[#1E4D42] text-white flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2">
-                <FileCheck className="h-4 w-4 text-emerald-300" />
-                <span className="text-xs sm:text-sm font-bold">
+            <div className="p-3 sm:p-4 bg-[#12382F] border-b border-[#1E4D42] text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <FileCheck className="h-4 w-4 text-emerald-300 shrink-0" />
+                <span className="text-xs sm:text-sm font-bold truncate">
                   Lembar Laporan Evaluasi Psikologis Resmi BASARNAS
                 </span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
@@ -781,8 +781,9 @@ export const LaporanModule: React.FC = () => {
                 )}
                 <button
                   type="button"
+                  aria-label="Tutup pratinjau laporan"
                   onClick={() => setIsPreviewModalOpen(false)}
-                  className="p-1.5 rounded-xl text-emerald-100/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-2 sm:p-1.5 rounded-xl text-emerald-100/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -790,7 +791,7 @@ export const LaporanModule: React.FC = () => {
             </div>
 
             {/* Document Printable Body */}
-            <div className="p-6 sm:p-10 overflow-y-auto space-y-6 flex-1 bg-white text-slate-900">
+            <div className="p-4 sm:p-10 overflow-y-auto overscroll-contain space-y-6 flex-1 bg-white text-slate-900">
               {/* Kop Surat Resmi */}
               <div className="border-b-2 border-slate-900 pb-4 text-center space-y-1">
                 <div className="text-xs font-extrabold tracking-widest uppercase text-slate-800">

@@ -481,7 +481,7 @@ export const PegawaiPengajuan: React.FC = () => {
               <label className="block font-medium text-slate-700 mb-1.5">
                 Pilihan Metode Konsultasi
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setMetode('online')}
@@ -568,7 +568,7 @@ export const PegawaiPengajuan: React.FC = () => {
                 key={note.id}
                 className="p-5 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-3 text-xs sm:text-sm"
               >
-                <div className="flex items-center justify-between border-b border-[#E4ECE8] pb-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E4ECE8] pb-2.5">
                   <div>
                     <h4 className="font-bold text-slate-900">
                       Rekomendasi dari {note.psikolog?.nama_lengkap}
@@ -608,9 +608,9 @@ export const PegawaiPengajuan: React.FC = () => {
             myReferrals.map((ref) => (
               <div
                 key={ref.id}
-                className="p-5 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] flex items-center justify-between gap-4 text-xs sm:text-sm"
+                className="p-4 sm:p-5 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm"
               >
-                <div>
+                <div className="min-w-0">
                   <span className="font-mono text-xs text-slate-500 block">{ref.nomor_surat}</span>
                   <h4 className="font-bold text-slate-900 mt-0.5">
                     {ref.jenis_rujukan}
@@ -626,7 +626,7 @@ export const PegawaiPengajuan: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openReferralModal(ref)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white font-bold text-xs shadow-2xs transition-all cursor-pointer"
+                  className="inline-flex items-center self-start sm:self-auto gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white font-bold text-xs shadow-2xs transition-colors cursor-pointer shrink-0"
                   title="Baca & Unduh Surat Rujukan Resmi"
                 >
                   <FileText className="h-4 w-4" />

@@ -1048,7 +1048,7 @@ export const AdminAkun: React.FC = () => {
                   )}
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                   <div className="h-16 w-16 rounded-2xl overflow-hidden bg-white border-2 border-emerald-300 shadow-xs shrink-0 flex items-center justify-center ring-2 ring-emerald-100">
                     {fotoUrl ? (
                       <img src={fotoUrl} alt="Pratinjau" className="h-full w-full object-cover" />
@@ -1059,11 +1059,11 @@ export const AdminAkun: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="flex-1 space-y-2">
+                  <div className="flex-1 min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <label
                         htmlFor="admin-account-photo-upload"
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E4ECE8] hover:bg-[#EFF8F4] text-slate-700 text-xs font-semibold cursor-pointer shadow-2xs transition-all ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E4ECE8] hover:bg-[#EFF8F4] text-slate-700 text-xs font-semibold cursor-pointer shadow-2xs transition-colors ${
                           isUploadingPhoto ? 'opacity-60 pointer-events-none' : ''
                         }`}
                       >
@@ -1079,13 +1079,13 @@ export const AdminAkun: React.FC = () => {
                         className="sr-only"
                       />
 
-                      <div className="flex items-center gap-1 flex-1 min-w-[200px]">
+                      <div className="flex items-center gap-1.5 flex-1 min-w-0 w-full sm:w-auto sm:min-w-[200px]">
                         <input
                           type="url"
                           placeholder="Atau tempel URL gambar..."
                           value={fotoUrlInput}
                           onChange={(e) => setFotoUrlInput(e.target.value)}
-                          className="flex-1 px-2.5 py-1.5 bg-white border border-[#E4ECE8] rounded-xl text-xs font-mono outline-none focus:border-[#1D9B7E]"
+                          className="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-[#E4ECE8] rounded-xl text-xs font-mono outline-none focus:border-[#1D9B7E]"
                         />
                         <button
                           type="button"
@@ -1095,7 +1095,7 @@ export const AdminAkun: React.FC = () => {
                               setFotoUrlInput('');
                             }
                           }}
-                          className="px-2.5 py-1.5 bg-[#1D9B7E] text-white rounded-xl text-xs font-semibold hover:bg-[#157D65] cursor-pointer transition-colors"
+                          className="px-2.5 py-1.5 bg-[#1D9B7E] text-white rounded-xl text-xs font-semibold hover:bg-[#157D65] cursor-pointer transition-colors shrink-0"
                         >
                           Terapkan
                         </button>
@@ -1123,7 +1123,7 @@ export const AdminAkun: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs font-semibold text-slate-700">
@@ -1163,7 +1163,7 @@ export const AdminAkun: React.FC = () => {
               {/* KHUSUS PSIKOLOG: SIPP / STR SEBAGAI IDENTITAS LOGIN UTAMA */}
               {role === 'psikolog' && (
                 <div className="p-3.5 bg-indigo-50/90 border-2 border-indigo-300 rounded-2xl space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label className="block text-xs font-bold text-indigo-950 flex items-center gap-1.5">
                       <Shield className="h-4 w-4 text-indigo-700" />
                       <span>Nomor SIPP / STR (ID Login Resmi Psikolog)</span>
@@ -1199,7 +1199,7 @@ export const AdminAkun: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Email Kedinasan / Aktif
@@ -1226,7 +1226,7 @@ export const AdminAkun: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Jabatan / Posisi
@@ -1254,7 +1254,7 @@ export const AdminAkun: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Unit Kerja
@@ -1296,8 +1296,8 @@ export const AdminAkun: React.FC = () => {
 
               {/* Input Kata Sandi dengan Animasi & Validasi 5 Syarat */}
               <div className="p-3.5 bg-[#F7FBF9] border border-[#E4ECE8] rounded-2xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <Lock className="h-4 w-4 text-[#1D9B7E]" />
                     <label className="text-xs font-bold text-slate-800">
                       Kata Sandi Akun
@@ -1327,7 +1327,7 @@ export const AdminAkun: React.FC = () => {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={editingProfile ? 'Biarkan kosong bila tidak ingin mengubah kata sandi...' : 'Masukkan kata sandi baru...'}
                     required={!editingProfile}
-                    className={`w-full pl-9 pr-10 py-2 text-xs rounded-xl outline-none font-mono transition-all duration-200 ${
+                    className={`w-full pl-9 pr-10 py-2 text-xs rounded-xl outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 font-mono transition-colors ${
                       password
                         ? isPasswordFullyValid
                           ? 'bg-[#EAF7F2]/60 border-2 border-[#1D9B7E] ring-2 ring-emerald-100 text-slate-800'
@@ -1462,10 +1462,10 @@ export const AdminAkun: React.FC = () => {
       {/* MODAL KELOLA RIWAYAT PEGAWAI */}
       {/* ==================================================================== */}
       {isHistoryModalOpen && selectedEmployeeForHistory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0D2B24]/50">
-          <div className="w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-xl border border-[#E4ECE8] flex flex-col overflow-hidden">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#0D2B24]/50 overscroll-contain">
+          <div className="w-full max-w-4xl max-h-[92dvh] bg-white rounded-2xl shadow-xl border border-[#E4ECE8] flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="p-5 bg-[#F7FBF9] border-b border-[#E4ECE8] flex items-start justify-between gap-3 shrink-0">
+            <div className="p-4 sm:p-5 bg-[#F7FBF9] border-b border-[#E4ECE8] flex flex-col sm:flex-row sm:items-start justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3.5">
                 {selectedEmployeeForHistory.foto_url ? (
                   <img

@@ -93,29 +93,29 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 overflow-y-auto">
-      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden my-auto max-h-[92vh] flex flex-col">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-900/50 overflow-y-auto overscroll-contain">
+      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-[#E4ECE8] overflow-hidden my-auto max-h-[92dvh] flex flex-col">
         {/* Top Action Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#F7FBF9] border-b border-[#E4ECE8] shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAF7F2] text-emerald-800 border border-[#E4ECE8]">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-[#F7FBF9] border-b border-[#E4ECE8] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAF7F2] text-emerald-800 border border-[#E4ECE8] shrink-0">
               <FileText className="h-4 w-4" />
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 leading-tight">
+            <div className="min-w-0">
+              <h3 className="text-sm font-bold text-slate-900 leading-tight truncate">
                 Surat Rujukan Medis BASARNAS
               </h3>
-              <p className="text-xs text-slate-500 font-mono">
+              <p className="text-xs text-slate-500 font-mono truncate">
                 {referral.nomor_surat}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] text-slate-700 text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] text-slate-700 text-xs font-bold shadow-2xs transition-colors cursor-pointer"
               title="Kembali"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-slate-600" />
@@ -124,7 +124,8 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] text-slate-700 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              aria-label="Cetak Surat"
+              className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               title="Cetak Surat"
             >
               <Printer className="h-3.5 w-3.5" />
@@ -134,7 +135,7 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               title="Unduh Dokumen Langsung"
             >
               <Download className="h-3.5 w-3.5" />
@@ -144,7 +145,8 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4] transition-colors cursor-pointer"
+              aria-label="Tutup surat rujukan"
+              className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4] transition-colors cursor-pointer"
               title="Tutup"
             >
               <X className="h-5 w-5" />
@@ -153,8 +155,8 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
         </div>
 
         {/* Scrollable Printable Document Content */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 bg-[#F4F8F6] print:p-0 print:bg-white text-slate-900 select-text">
-          <div className="max-w-2xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-xs border border-[#E4ECE8] print:border-none print:shadow-none print:p-0">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-8 bg-[#F4F8F6] print:p-0 print:bg-white text-slate-900 select-text">
+          <div className="max-w-2xl mx-auto bg-white p-4 sm:p-10 rounded-2xl shadow-xs border border-[#E4ECE8] print:border-none print:shadow-none print:p-0">
             {/* Kop Surat Resmi BASARNAS */}
             <div className="text-center pb-4 border-b-2 border-slate-900 relative">
               <div className="flex items-center justify-center gap-3 mb-1">
@@ -177,7 +179,7 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
 
             {/* Nomor & Perihal */}
             <div className="mt-6 space-y-1 text-xs">
-              <div className="flex justify-between items-start">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                 <table className="text-xs">
                   <tbody>
                     <tr>
@@ -218,11 +220,11 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
               </p>
 
               {/* Tabel Data Pegawai */}
-              <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+              <div className="bg-slate-50 rounded-xl p-3 sm:p-3.5 border border-slate-200 overflow-x-auto">
                 <table className="w-full text-xs">
                   <tbody>
                     <tr className="border-b border-slate-100">
-                      <td className="py-1.5 w-36 font-semibold text-slate-600">Nama Lengkap</td>
+                      <td className="py-1.5 w-28 sm:w-36 font-semibold text-slate-600 align-top">Nama Lengkap</td>
                       <td className="py-1.5 w-3">:</td>
                       <td className="py-1.5 font-bold text-slate-900">{pegawai?.nama_lengkap}</td>
                     </tr>
@@ -280,7 +282,7 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
             </div>
 
             {/* Tanda Tangan Resmi */}
-            <div className="mt-8 pt-4 border-t border-slate-200 grid grid-cols-2 gap-4 text-center text-xs">
+            <div className="mt-8 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-4 text-center text-xs">
               <div>
                 <p className="text-slate-600">Psikolog Klinis Pemeriksa,</p>
                 <div className="h-16 flex items-center justify-center">
@@ -309,12 +311,12 @@ Autentikasi Dokumen Resmi BASARNAS • Avignam Jagat Samagram
         </div>
 
         {/* Bottom Footer Action */}
-        <div className="px-6 py-3.5 bg-[#F7FBF9] border-t border-[#E4ECE8] flex items-center justify-between text-xs text-slate-600">
+        <div className="px-4 sm:px-6 py-3.5 bg-[#F7FBF9] border-t border-[#E4ECE8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 shrink-0">
           <div className="flex items-center gap-1.5">
-            <Shield className="h-4 w-4 text-emerald-700" />
+            <Shield className="h-4 w-4 text-emerald-700 shrink-0" />
             <span>Dokumen Resmi Layanan Dukungan Psikologis Internal BASARNAS</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}

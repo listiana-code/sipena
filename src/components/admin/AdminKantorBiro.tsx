@@ -451,9 +451,9 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
       )}
 
       {/* Tabs & Search Filter */}
-      <div className="bg-white rounded-2xl border border-[#E4ECE8] p-4 shadow-[0_1px_2px_rgba(16,42,36,0.03)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#E4ECE8] p-4 shadow-[0_1px_2px_rgba(16,42,36,0.03)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Tab Switcher */}
-        <div className="flex bg-[#F2F7F5] border border-[#E4ECE8] p-1 rounded-xl text-xs font-bold gap-1">
+        <div className="flex flex-wrap sm:flex-nowrap overflow-x-auto bg-[#F2F7F5] border border-[#E4ECE8] p-1 rounded-xl text-xs font-bold gap-1">
           <button
             type="button"
             onClick={() => {
@@ -488,7 +488,7 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
         </div>
 
         {/* Search Bar */}
-        <div className="relative min-w-[240px]">
+        <div className="relative w-full md:w-64 min-w-0">
           <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -759,15 +759,15 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
       {/* MODAL 1: FORM TAMBAH / UBAH BIRO */}
       {/* ==================================================================== */}
       {isBiroModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E4ECE8] shadow-xl overflow-hidden">
-            <div className="px-6 py-5 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9]">
-              <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-[#EAF7F2] border border-emerald-200/80 text-emerald-800 flex items-center justify-center font-bold">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col border border-[#E4ECE8] shadow-xl overflow-hidden my-auto">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#E4ECE8] flex items-center justify-between gap-2 bg-[#F7FBF9] shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="h-9 w-9 rounded-xl bg-[#EAF7F2] border border-emerald-200/80 text-emerald-800 flex items-center justify-center font-bold shrink-0">
                   <Landmark className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-slate-900 truncate">
                     {editingBiro ? 'Ubah Biro / Seksi' : 'Tambah Biro / Seksi Baru'}
                   </h3>
                   <p className="text-xs text-slate-500">Unit kerja di bawah {myKantorName}</p>
@@ -775,14 +775,15 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
               </div>
               <button
                 type="button"
+                aria-label="Tutup modal biro"
                 onClick={() => setIsBiroModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4] transition-colors cursor-pointer"
+                className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4] transition-colors cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveBiro} className="p-6 space-y-4 text-xs sm:text-sm">
+            <form onSubmit={handleSaveBiro} className="p-4 sm:p-6 space-y-4 text-xs sm:text-sm overflow-y-auto overscroll-contain">
               <div>
                 <label className="block text-xs font-bold text-slate-800 mb-1">
                   Nama Biro / Seksi / Bagian <span className="text-rose-500">*</span>
@@ -822,7 +823,7 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
                 </label>
               </div>
 
-              <div className="pt-4 border-t border-[#E4ECE8] flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-[#E4ECE8] flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsBiroModalOpen(false)}
@@ -846,15 +847,15 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
       {/* MODAL 2: FORM TAMBAH / UBAH AKUN ADMIN BIRO */}
       {/* ==================================================================== */}
       {isAdminBiroModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E4ECE8] shadow-xl overflow-hidden">
-            <div className="px-6 py-5 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9]">
-              <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-[#EAF7F2] border border-emerald-200/80 text-emerald-800 flex items-center justify-center font-bold">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col border border-[#E4ECE8] shadow-xl overflow-hidden my-auto">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#E4ECE8] flex items-center justify-between gap-2 bg-[#F7FBF9] shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="h-9 w-9 rounded-xl bg-[#EAF7F2] border border-emerald-200/80 text-emerald-800 flex items-center justify-center font-bold shrink-0">
                   <Users className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-slate-900 truncate">
                     {editingAdminBiro ? 'Ubah Akun Admin Biro' : 'Buat Akun Admin Biro Baru'}
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -864,14 +865,15 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
               </div>
               <button
                 type="button"
+                aria-label="Tutup modal akun admin biro"
                 onClick={() => setIsAdminBiroModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4] transition-colors cursor-pointer"
+                className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4] transition-colors cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveAdminBiro} className="p-6 space-y-4 text-xs sm:text-sm">
+            <form onSubmit={handleSaveAdminBiro} className="p-4 sm:p-6 space-y-4 text-xs sm:text-sm overflow-y-auto overscroll-contain">
               {/* Pilih Biro */}
               <div>
                 <label className="block text-xs font-bold text-slate-800 mb-1">
@@ -908,7 +910,7 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs font-bold text-slate-800">
@@ -942,7 +944,7 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-800 mb-1">
                     E-mail Dinas <span className="text-rose-500">*</span>
@@ -987,7 +989,7 @@ export const AdminKantorBiro: React.FC<AdminKantorBiroProps> = ({ initialTab = '
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E4ECE8] flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-[#E4ECE8] flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsAdminBiroModalOpen(false)}

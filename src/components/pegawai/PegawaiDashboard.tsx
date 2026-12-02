@@ -172,14 +172,14 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
 
       {/* Strip Metrik KPI */}
       <section aria-label="Ringkasan layanan personel">
-        <div className="bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[#E4ECE8] overflow-hidden">
+        <div className="bg-[#E4ECE8] rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px overflow-hidden">
           <a
             href="#kalender"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('kalender');
             }}
-            className="group p-4 bg-[#EAF7F2]/75 hover:bg-[#EAF7F2] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
+            className="group p-4 bg-[#EAF7F2] hover:bg-[#DFF3EB] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">Sesi Mendatang</span>
@@ -199,7 +199,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
               e.preventDefault();
               onNavigate('pengajuan_saya');
             }}
-            className="group p-4 hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
+            className="group p-4 bg-white hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">Pengajuan Diproses</span>
@@ -219,7 +219,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
               e.preventDefault();
               onNavigate('pengajuan_saya');
             }}
-            className="group p-4 hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
+            className="group p-4 bg-white hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">Sesi Selesai</span>
@@ -237,7 +237,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
               e.preventDefault();
               onNavigate('pengajuan_saya');
             }}
-            className="group p-4 hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
+            className="group p-4 bg-white hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">Catatan Psikolog</span>
@@ -259,7 +259,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
                 onNavigate('pengajuan_saya');
               }
             }}
-            className="group p-4 hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
+            className="group p-4 bg-white hover:bg-[#F4F8F6] transition-colors flex flex-col justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">Surat Rujukan</span>
@@ -302,7 +302,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
         <div className="lg:col-span-2 space-y-6">
           {/* Agenda Konseling Terdekat */}
           <section className="bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
               <div>
                 <h2 className="font-bold text-slate-900 text-sm">Agenda Konseling Terdekat</h2>
                 <p className="text-xs text-slate-500 mt-0.5">Jadwal intervensi konseling psikologis aktif Anda</p>
@@ -456,7 +456,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
 
           {/* Status Alur Pengajuan Konseling */}
           <section className="bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-[#E4ECE8] bg-[#F7FBF9] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
               <div>
                 <h2 className="font-bold text-slate-900 text-sm">Status Alur Pengajuan Konseling</h2>
                 <p className="text-xs text-slate-500 mt-0.5">Pantau proses persetujuan admin dan penugasan psikolog</p>
@@ -627,7 +627,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
               <div className="divide-y divide-[#E4ECE8]">
                 {myVisibleNotes.map((note) => (
                   <div key={note.id} className="p-5 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-slate-900">
                         Psikolog: {note.psikolog?.nama_lengkap || 'Psikolog Klinis BASARNAS'}
                       </span>
@@ -727,10 +727,10 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
             <p className="text-xs text-slate-600 leading-relaxed">
               Untuk konsultasi darurat atau koordinasi penjadwalan segera, hubungi saluran resmi berikut:
             </p>
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               <a
                 href="tel:115"
-                className="h-9 px-3 inline-flex items-center justify-center bg-white border border-[#E4ECE8] rounded-xl text-slate-800 font-semibold text-xs hover:bg-[#EFF8F4] transition-colors"
+                className="min-h-10 sm:min-h-9 py-2 px-3 inline-flex items-center justify-center text-center bg-white border border-[#E4ECE8] rounded-xl text-slate-800 font-semibold text-xs hover:bg-[#EFF8F4] transition-colors"
               >
                 Hotline SAR 115
               </a>
@@ -738,7 +738,7 @@ export const PegawaiDashboard: React.FC<PegawaiDashboardProps> = ({ onNavigate }
                 href={`https://wa.me/${adminWa}`}
                 target="_blank"
                 rel="noreferrer"
-                className="h-9 px-3 inline-flex items-center justify-center bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-semibold text-xs transition-colors"
+                className="min-h-10 sm:min-h-9 py-2 px-3 inline-flex items-center justify-center text-center bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-semibold text-xs transition-colors"
               >
                 WhatsApp Admin
               </a>

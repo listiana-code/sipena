@@ -660,7 +660,7 @@ export const PsikologSesi: React.FC = () => {
               )}
 
               {/* Tombol Aksi */}
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E4ECE8]">
+              <div className="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-[#E4ECE8]">
                 <button
                   type="button"
                   onClick={() => setIsNoteModalOpen(false)}
@@ -697,8 +697,8 @@ export const PsikologSesi: React.FC = () => {
 
       {/* MODAL USULAN SESI LANJUTAN */}
       {isFollowupModalOpen && activeSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#E4ECE8] p-5 space-y-4 text-xs sm:text-sm">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-[#E4ECE8] p-4 sm:p-5 space-y-4 text-xs sm:text-sm my-auto">
             <h4 className="font-bold text-slate-900">
               Usulkan Sesi Konseling Lanjutan
             </h4>
@@ -772,8 +772,8 @@ export const PsikologSesi: React.FC = () => {
 
       {/* MODAL USULAN RUJUKAN */}
       {isReferralModalOpen && activeSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#E4ECE8] p-5 space-y-4 text-xs sm:text-sm">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-[#E4ECE8] p-4 sm:p-5 space-y-4 text-xs sm:text-sm my-auto">
             <h4 className="font-bold text-slate-900">
               Usulkan Surat Rujukan Medis / Psikiatri
             </h4>

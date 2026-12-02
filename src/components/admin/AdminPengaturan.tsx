@@ -1044,21 +1044,21 @@ export const AdminPengaturan: React.FC = () => {
                     <Image className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-2">
                       Logo Aplikasi (Navbar & Portal)
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        Supabase Storage & Database
+                        Penyimpanan Cloud & Database
                       </span>
                     </h4>
                     <p className="text-[11px] text-slate-500">
-                      Unggah logo instansi / sistem baru. Path file disimpan ke database Supabase dan langsung tampil dinamis di Navbar.
+                      Unggah logo instansi / sistem baru. Berkas disimpan di cloud dan langsung tampil dinamis di Navbar.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-white px-2.5 py-1 rounded-xl border border-emerald-200 self-start sm:self-auto shadow-2xs">
                   <Database className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                  <span>{isSupabaseConfigured() ? 'Supabase Terhubung' : 'Storage & Database Siap'}</span>
+                  <span>{isSupabaseConfigured() ? 'Database Terhubung' : 'Penyimpanan Siap'}</span>
                 </div>
               </div>
 
@@ -1192,27 +1192,27 @@ export const AdminPengaturan: React.FC = () => {
                     </div>
 
                     <div className="text-[10px] text-slate-400">
-                      Tersimpan di Supabase Storage
+                      Tersimpan di Penyimpanan Cloud
                     </div>
                   </div>
 
                   {/* Manual URL Input Dropdown / Toggle */}
                   <div className="pt-2 border-t border-[#E4ECE8]">
                     <label className="block text-[10px] font-semibold text-slate-500 mb-1">
-                      Atau Masukkan Tautan / Public URL Gambar Langsung:
+                      Atau Masukkan Tautan / URL Gambar Langsung:
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         type="text"
                         value={customLogoUrlInput}
                         onChange={(e) => setCustomLogoUrlInput(e.target.value)}
-                        placeholder="https://... atau path supabase storage"
-                        className="flex-1 px-2.5 py-1.5 bg-[#F7FBF9] border border-[#E4ECE8] rounded-xl text-xs outline-none focus:border-emerald-700"
+                        placeholder="https://... (tautan publik gambar)"
+                        className="flex-1 min-w-0 px-2.5 py-2 sm:py-1.5 bg-[#F7FBF9] border border-[#E4ECE8] rounded-xl text-xs outline-none focus:border-emerald-700"
                       />
                       <button
                         type="button"
                         onClick={handleApplyLogoUrl}
-                        className="px-3 py-1.5 rounded-xl bg-[#12382F] hover:bg-[#0D2B24] text-white text-xs font-semibold cursor-pointer transition-colors"
+                        className="px-3 py-2 sm:py-1.5 rounded-xl bg-[#12382F] hover:bg-[#0D2B24] text-white text-xs font-semibold cursor-pointer transition-colors shrink-0"
                       >
                         Terapkan
                       </button>
@@ -1847,7 +1847,7 @@ export const AdminPengaturan: React.FC = () => {
                 }
                 className="w-full px-3 py-2 bg-[#F7FBF9] border border-[#E4ECE8] rounded-xl outline-none focus:border-emerald-700 focus:bg-white transition-colors"
               />
-              <span className="text-[10px] text-slate-400">Maks. 4 MB untuk batas Vercel serverless.</span>
+              <span className="text-[10px] text-slate-400">Maks. 4 MB per berkas unggahan.</span>
             </div>
           </div>
         </div>
@@ -1866,8 +1866,8 @@ export const AdminPengaturan: React.FC = () => {
                 <span>Template Pesan WhatsApp Resmi (Format Percakapan Ramah)</span>
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Format teks percakapan natural dan mudah dibaca tanpa sintaks kodingan. Saat event notifikasi diganti,
-                template akan otomatis berganti ke teks event tersebut.
+                Format teks percakapan natural dan mudah dibaca. Saat jenis notifikasi diganti,
+                template akan otomatis menyesuaikan teks notifikasi tersebut.
               </p>
             </div>
 
@@ -1999,11 +1999,11 @@ export const AdminPengaturan: React.FC = () => {
 
               {/* Tag Ramah Non-Koding yang Bisa Diklik */}
               <div className="p-4 rounded-xl bg-[#F7FBF9] border border-[#E4ECE8] space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="font-bold text-xs text-slate-800">
                     Sisipkan Variabel Teks Otomatis (Klik Tombol):
                   </span>
-                  <span className="text-[10px] text-slate-500">Bukan Kodingan • Otomatis Terisi Data</span>
+                  <span className="text-[10px] text-slate-500">Otomatis Terisi Data</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {FRIENDLY_TAGS.map((t) => (
@@ -2020,24 +2020,24 @@ export const AdminPengaturan: React.FC = () => {
                 </div>
               </div>
 
-              {/* Uji Kirim Simulator */}
+              {/* Uji Kirim WhatsApp */}
               <div className="p-4 rounded-xl bg-[#EAF7F2]/60 border border-emerald-200/80 space-y-3">
                 <span className="font-bold text-xs text-emerald-900 block">
-                  Uji Kirim Simulator WhatsApp (Fonnte API Sandbox)
+                  Uji Kirim Pesan WhatsApp
                 </span>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="tel"
                     value={testPhoneNumber}
                     onChange={(e) => setTestPhoneNumber(e.target.value)}
                     placeholder="Contoh: 081234567890"
-                    className="flex-1 px-3 py-2 bg-white border border-emerald-200 rounded-xl outline-none text-xs font-semibold text-slate-800 focus:border-emerald-700"
+                    className="flex-1 min-w-0 px-3 py-2 bg-white border border-emerald-200 rounded-xl outline-none text-xs font-semibold text-slate-800 focus:border-emerald-700"
                   />
                   <button
                     type="button"
                     onClick={handleSendTestWa}
                     disabled={testingService === 'send_wa'}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white text-xs font-bold transition-all shadow-2xs ${
+                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white text-xs font-bold transition-colors shadow-2xs shrink-0 ${
                       testingService === 'send_wa' ? 'opacity-75 cursor-not-allowed' : 'cursor-pointer'
                     }`}
                   >
@@ -2046,7 +2046,7 @@ export const AdminPengaturan: React.FC = () => {
                     ) : (
                       <Send className="h-3.5 w-3.5" />
                     )}
-                    <span>{testingService === 'send_wa' ? 'Mengirim...' : 'Kirim WA Asli (Fonnte)'}</span>
+                    <span>{testingService === 'send_wa' ? 'Mengirim...' : 'Kirim Pesan Uji'}</span>
                   </button>
                 </div>
 
@@ -2086,7 +2086,7 @@ export const AdminPengaturan: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="text-[10px] text-emerald-100 font-mono">Fonnte WA</div>
+                  <div className="text-[10px] text-emerald-100 font-mono">WhatsApp Resmi</div>
                 </div>
 
                 {/* Body Chat */}
@@ -2157,10 +2157,10 @@ export const AdminPengaturan: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             {/* KARTU 1: WHATSAPP FONNTE (BISA MASUKKAN LINK API & TOKEN) */}
-            <div className="p-6 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E4ECE8] pb-3.5">
+            <div className="p-4 sm:p-6 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4ECE8] pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-[#EAF7F2] border border-emerald-200/80 text-emerald-800">
                     <MessageSquare className="h-5 w-5" />
@@ -2270,8 +2270,8 @@ export const AdminPengaturan: React.FC = () => {
             </div>
 
             {/* KARTU 2: GOOGLE DRIVE (BISA MASUKKAN LINK FOLDER & DRIVE ID) */}
-            <div className="p-6 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E4ECE8] pb-3.5">
+            <div className="p-4 sm:p-6 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4ECE8] pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-700">
                     <HardDrive className="h-5 w-5" />
@@ -2387,8 +2387,8 @@ export const AdminPengaturan: React.FC = () => {
             </div>
 
             {/* KARTU 3: STATUS SISTEM & CRON PENGINGAT */}
-            <div className="p-6 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-4 md:col-span-2">
-              <div className="flex items-center justify-between border-b border-[#E4ECE8] pb-3.5">
+            <div className="p-4 sm:p-6 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] space-y-4 xl:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4ECE8] pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-[#EAF7F2] border border-emerald-200/80 text-emerald-800">
                     <Activity className="h-5 w-5" />

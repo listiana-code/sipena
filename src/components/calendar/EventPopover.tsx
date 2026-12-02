@@ -281,7 +281,7 @@ export const EventPopover: React.FC<EventPopoverProps> = ({
                   Platform: <strong className="text-slate-900">{session.platform_online || 'Google Meet'}</strong>
                 </p>
                 {session.link_meeting && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={session.link_meeting}
                       target="_blank"
@@ -345,8 +345,8 @@ export const EventPopover: React.FC<EventPopoverProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-t border-[#E4ECE8] bg-[#F7FBF9] gap-2">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3.5 border-t border-[#E4ECE8] bg-[#F7FBF9] gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onViewDetails(session)}
@@ -367,7 +367,7 @@ export const EventPopover: React.FC<EventPopoverProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Super Admin & Admin can confirm pending schedule */}
             {['super_admin', 'admin', 'admin_kantor', 'admin_biro'].includes(currentUserRole) && session.status === 'menunggu_konfirmasi' && onConfirmSession && (
               <button

@@ -386,28 +386,28 @@ export const SchedulerCalendar: React.FC = () => {
             </button>
           )}
 
-          <div className="flex items-center bg-[#F2F7F5] p-1 rounded-xl border border-[#E4ECE8]">
+          <div className="flex flex-wrap items-center bg-[#F2F7F5] p-1 rounded-xl border border-[#E4ECE8] gap-1 max-w-full">
             <button
               onClick={() => setMainTab('kalender')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 mainTab === 'kalender'
                   ? 'bg-white text-emerald-800 border border-[#E4ECE8] shadow-2xs'
                   : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
               }`}
             >
-              <CalendarIcon className="h-4 w-4 text-emerald-700" />
+              <CalendarIcon className="h-4 w-4 text-emerald-700 shrink-0" />
               <span>Kalender Interaktif</span>
             </button>
 
             <button
               onClick={() => setMainTab('tabel')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 mainTab === 'tabel'
                   ? 'bg-white text-emerald-800 border border-[#E4ECE8] shadow-2xs'
                   : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
               }`}
             >
-              <TableIcon className="h-4 w-4 text-slate-500" />
+              <TableIcon className="h-4 w-4 text-slate-500 shrink-0" />
               <span>Tabel Rekapitulasi ({filteredSessions.length})</span>
             </button>
           </div>
@@ -417,13 +417,13 @@ export const SchedulerCalendar: React.FC = () => {
       {/* JIKA MEMILIH TAB TABEL REKAPITULASI */}
       {mainTab === 'tabel' ? (
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)]">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-white p-4 rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)]">
             <span className="text-sm font-bold text-slate-800">
               Daftar Rekapitulasi Sesi Konseling Terjadwal
             </span>
             <button
               onClick={() => downloadIcsFile(filteredSessions)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#E4ECE8] bg-[#F7FBF9] hover:bg-[#EFF8F4] text-xs font-semibold text-slate-700 shadow-2xs cursor-pointer transition-colors"
+              className="inline-flex items-center self-start sm:self-auto gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-xl border border-[#E4ECE8] bg-[#F7FBF9] hover:bg-[#EFF8F4] text-xs font-semibold text-slate-700 shadow-2xs cursor-pointer transition-colors shrink-0"
             >
               <Download className="h-3.5 w-3.5 text-emerald-700" />
               <span>Ekspor File .ICS</span>
@@ -439,27 +439,29 @@ export const SchedulerCalendar: React.FC = () => {
         /* JIKA MEMILIH TAB KALENDER INTERAKTIF */
         <div className="space-y-4">
           {/* 2. TOOLBAR BARU: HARI INI, BULAN TAHUN, VIEW SWITCHER & FILTER METODE */}
-          <div className="p-4 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="p-4 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
             {/* Sisi Kiri: Tombol Navigasi & Judul Periode */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {/* Pill Navigasi: < Hari Ini > */}
               <div className="inline-flex items-center bg-[#F2F7F5] border border-[#E4ECE8] rounded-xl p-0.5">
                 <button
                   onClick={handlePrevMonth}
-                  className="p-1.5 hover:bg-white rounded-lg text-slate-600 transition-colors cursor-pointer"
+                  aria-label="Bulan Sebelumnya"
+                  className="p-2 sm:p-1.5 hover:bg-white rounded-lg text-slate-600 transition-colors cursor-pointer"
                   title="Bulan Sebelumnya"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   onClick={handleToday}
-                  className="px-3 py-1 text-xs font-bold text-slate-800 hover:bg-white rounded-lg transition-colors cursor-pointer"
+                  className="px-3 py-1.5 sm:py-1 text-xs font-bold text-slate-800 hover:bg-white rounded-lg transition-colors cursor-pointer"
                 >
                   Hari Ini
                 </button>
                 <button
                   onClick={handleNextMonth}
-                  className="p-1.5 hover:bg-white rounded-lg text-slate-600 transition-colors cursor-pointer"
+                  aria-label="Bulan Berikutnya"
+                  className="p-2 sm:p-1.5 hover:bg-white rounded-lg text-slate-600 transition-colors cursor-pointer"
                   title="Bulan Berikutnya"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -475,12 +477,12 @@ export const SchedulerCalendar: React.FC = () => {
             </div>
 
             {/* Sisi Kanan: Tampilan View, Filter Metode & Pencarian */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               {/* Tampilan View: Bulan / Minggu / Agenda */}
-              <div className="inline-flex bg-[#F2F7F5] p-1 rounded-xl text-xs font-medium border border-[#E4ECE8]">
+              <div className="inline-flex flex-wrap bg-[#F2F7F5] p-1 rounded-xl text-xs font-medium border border-[#E4ECE8] max-w-full">
                 <button
                   onClick={() => setViewMode('bulan')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     viewMode === 'bulan'
                       ? 'bg-white text-emerald-800 font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -491,7 +493,7 @@ export const SchedulerCalendar: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setViewMode('minggu')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     viewMode === 'minggu'
                       ? 'bg-white text-emerald-800 font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -502,7 +504,7 @@ export const SchedulerCalendar: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setViewMode('agenda')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     viewMode === 'agenda'
                       ? 'bg-white text-emerald-800 font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -513,10 +515,10 @@ export const SchedulerCalendar: React.FC = () => {
               </div>
 
               {/* Filter Metode: Semua / Online / Tatap Muka */}
-              <div className="inline-flex bg-[#F2F7F5] p-1 rounded-xl text-xs font-medium border border-[#E4ECE8]">
+              <div className="inline-flex flex-wrap bg-[#F2F7F5] p-1 rounded-xl text-xs font-medium border border-[#E4ECE8] max-w-full">
                 <button
                   onClick={() => setMethodFilter('semua')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     methodFilter === 'semua'
                       ? 'bg-white text-emerald-800 font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -526,7 +528,7 @@ export const SchedulerCalendar: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setMethodFilter('online')}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     methodFilter === 'online'
                       ? 'bg-white text-emerald-800 font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -537,7 +539,7 @@ export const SchedulerCalendar: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setMethodFilter('offline')}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     methodFilter === 'offline'
                       ? 'bg-white text-emerald-800 font-bold shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -549,7 +551,7 @@ export const SchedulerCalendar: React.FC = () => {
               </div>
 
               {/* Input Pencarian */}
-              <div className="relative min-w-[200px]">
+              <div className="relative flex-1 sm:flex-none min-w-0 w-full sm:w-52">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
                 <input
                   type="text"
@@ -567,16 +569,17 @@ export const SchedulerCalendar: React.FC = () => {
             {/* ==================================================================== */}
             {/* KOLOM KIRI: GRID BULANAN RESMI (8 KOLOM) */}
             {/* ==================================================================== */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] p-4 sm:p-5">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4ECE8] shadow-[0_1px_2px_rgba(16,42,36,0.03)] p-3 sm:p-5 overflow-x-auto">
+              <div className="min-w-[520px] sm:min-w-0">
               {/* Header Nama Hari: SENIN, SELASA, RABU, KAMIS, JUMAT, SABTU, MINGGU */}
-              <div className="grid grid-cols-7 pb-3 text-center text-xs font-bold tracking-wider">
-                <span className="text-slate-600">SENIN</span>
-                <span className="text-slate-600">SELASA</span>
-                <span className="text-slate-600">RABU</span>
-                <span className="text-slate-600">KAMIS</span>
-                <span className="text-slate-600">JUMAT</span>
-                <span className="text-amber-700">SABTU</span>
-                <span className="text-amber-700">MINGGU</span>
+              <div className="grid grid-cols-7 pb-3 text-center text-[11px] sm:text-xs font-bold tracking-wider">
+                <span className="text-slate-600"><span className="sm:hidden">SEN</span><span className="hidden sm:inline">SENIN</span></span>
+                <span className="text-slate-600"><span className="sm:hidden">SEL</span><span className="hidden sm:inline">SELASA</span></span>
+                <span className="text-slate-600"><span className="sm:hidden">RAB</span><span className="hidden sm:inline">RABU</span></span>
+                <span className="text-slate-600"><span className="sm:hidden">KAM</span><span className="hidden sm:inline">KAMIS</span></span>
+                <span className="text-slate-600"><span className="sm:hidden">JUM</span><span className="hidden sm:inline">JUMAT</span></span>
+                <span className="text-amber-700"><span className="sm:hidden">SAB</span><span className="hidden sm:inline">SABTU</span></span>
+                <span className="text-amber-700"><span className="sm:hidden">MIN</span><span className="hidden sm:inline">MINGGU</span></span>
               </div>
 
               {/* Grid Tanggal-Tanggal (42 Slot / 6 Pekan) */}
@@ -668,6 +671,7 @@ export const SchedulerCalendar: React.FC = () => {
                   );
                 })}
               </div>
+              </div>
             </div>
 
             {/* ==================================================================== */}
@@ -715,7 +719,7 @@ export const SchedulerCalendar: React.FC = () => {
                       className="p-3.5 rounded-xl border border-[#E4ECE8] bg-white hover:border-[#23B091] hover:bg-[#F7FBF9] transition-all cursor-pointer space-y-2"
                     >
                       {/* Baris 1: Jam & Badge Terjadwal / Menunggu */}
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-extrabold text-sm text-slate-900">
                           {session.jam_mulai.replace(':', '.')} - {session.jam_selesai.replace(':', '.')} WIB
                         </span>
@@ -1230,17 +1234,18 @@ export const SchedulerCalendar: React.FC = () => {
 
       {/* Modal Reschedule / Jadwalkan Ulang */}
       {reschedulingSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50">
-          <div className="bg-white rounded-2xl shadow-xl border border-[#E4ECE8] w-full max-w-md overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9]">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50">
+          <div className="bg-white rounded-2xl shadow-xl border border-[#E4ECE8] w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain">
+            <div className="px-5 py-4 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9] sticky top-0 z-10">
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-emerald-700" />
                 <h3 className="font-bold text-sm text-slate-900">Jadwalkan Ulang Sesi Konseling</h3>
               </div>
               <button
                 type="button"
+                aria-label="Tutup modal jadwalkan ulang"
                 onClick={() => setReschedulingSession(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] transition-colors cursor-pointer"
+                className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

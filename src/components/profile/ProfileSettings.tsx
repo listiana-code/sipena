@@ -817,7 +817,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                 <label className="block font-medium text-slate-700">
                   Nomor WhatsApp (Untuk Notifikasi Resmi)
                 </label>
@@ -833,7 +833,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                   </span>
                 )}
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={noWa}
@@ -843,7 +843,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                       setIsWaVerified(false);
                     }
                   }}
-                  className="flex-1 px-3 py-2 bg-[#F7FBF9] border border-[#E4ECE8] rounded-xl text-slate-900 outline-none focus:border-emerald-700 focus:bg-white transition-colors"
+                  className="flex-1 min-w-0 px-3 py-2 bg-[#F7FBF9] border border-[#E4ECE8] rounded-xl text-slate-900 outline-none focus:border-emerald-700 focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
@@ -851,7 +851,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     handleSendOtp();
                     setShowOtpDialog(true);
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors shrink-0 ${
                     isWaVerified
                       ? 'bg-[#F7FBF9] text-slate-700 hover:bg-[#EFF8F4] border border-[#E4ECE8]'
                       : 'bg-[#1D9B7E] hover:bg-[#157D65] text-white shadow-2xs font-bold'
@@ -1004,7 +1004,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
               Sesi Login & Perangkat Aktif
             </h4>
-            <div className="p-3.5 rounded-xl bg-[#F7FBF9] border border-[#E4ECE8] flex items-center justify-between gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-[#F7FBF9] border border-[#E4ECE8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div>
                 <div className="font-semibold text-slate-900">
                   Perangkat Saat Ini (Web Browser)
@@ -1338,7 +1338,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                 </span>
               </div>
               <p className="text-[10px] text-emerald-800 leading-tight">
-                Simulasi WhatsApp Gateway BASARNAS aktif. Klik tombol di bawah untuk mengisi kode langsung.
+                Kode verifikasi otomatis tersedia. Klik tombol di bawah untuk mengisi kode langsung.
               </p>
               <button
                 type="button"

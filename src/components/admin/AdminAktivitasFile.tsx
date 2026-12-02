@@ -215,7 +215,7 @@ export const AdminAktivitasFile: React.FC = () => {
     },
     {
       key: 'action',
-      header: 'TINDAKAN CRUD',
+      header: 'JENIS TINDAKAN',
       render: (log) => {
         const act = (log.action || '').toUpperCase();
         let badgeColor = 'bg-slate-100 text-slate-700 border-slate-200';
@@ -343,7 +343,7 @@ export const AdminAktivitasFile: React.FC = () => {
           }`}
         >
           <Activity className={`h-4 w-4 ${activeTab === 'system_audit' ? 'text-white' : 'text-emerald-700'}`} />
-          <span>Log Audit Aktivitas & CRUD Sistem</span>
+          <span>Log Audit Aktivitas Sistem</span>
           <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold tabular-nums ${
             activeTab === 'system_audit' ? 'bg-white/20 text-white' : 'bg-[#EAF7F2] text-emerald-800'
           }`}>

@@ -3,11 +3,12 @@
 // Komponen Utama Aplikasi (App.tsx) — Route-level Code Splitting
 // ====================================================================
 
-import React, { Component, Suspense, lazy, useState } from 'react';
+import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/common/Navbar';
 import { Sidebar } from './components/common/Sidebar';
 import { PageTransition } from './components/common/PageTransition';
+import { LoginPageSkeleton, PageSkeleton } from './components/common/Skeleton';
 import { ShieldAlert, ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
 
 // Helper lazy-load dengan retry otomatis & pemulihan aman jika server dev/chunk diperbarui
@@ -165,17 +166,6 @@ const AdminKantorBiro = lazyWithRetry(() =>
   import('./components/admin/AdminKantorBiro').then((m) => ({ default: m.AdminKantorBiro }))
 );
 
-const PageLoader: React.FC = () => (
-  <div className="p-6 max-w-6xl mx-auto space-y-4">
-    <div className="h-24 rounded-2xl bg-white border border-[#E4ECE8] animate-pulse" />
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div className="h-28 rounded-2xl bg-white border border-[#E4ECE8] animate-pulse" />
-      <div className="h-28 rounded-2xl bg-white border border-[#E4ECE8] animate-pulse" />
-      <div className="h-28 rounded-2xl bg-white border border-[#E4ECE8] animate-pulse" />
-    </div>
-  </div>
-);
-
 const MainAppContent: React.FC = () => {
   const {
     isAuthenticated,
@@ -189,13 +179,21 @@ const MainAppContent: React.FC = () => {
     currentKantor,
   } = useApp();
 
-  // Responsive sidebar open state: default open on desktop & tablet (>= 768px)
+  // Responsive sidebar open state: default open on desktop & tablet (>= 768px) dan sinkron saat rotasi layar
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       return window.innerWidth >= 768;
     }
     return true;
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const handleChange = (e: MediaQueryListEvent) => setSidebarOpen(e.matches);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
 
   const [profileTabRequest, setProfileTabRequest] = useState<{
     tab: 'pribadi' | 'keamanan';
@@ -211,7 +209,7 @@ const MainAppContent: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <RouteErrorBoundary resetKey="login">
-        <Suspense fallback={<div className="min-h-screen bg-[#F4F8F6]" />}>
+        <Suspense fallback={<LoginPageSkeleton />}>
           <LoginPage onLogin={login} />
         </Suspense>
       </RouteErrorBoundary>
@@ -416,7 +414,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen w-full max-w-full overflow-hidden bg-[#F4F8F6] text-slate-900 font-sans">
+    <div className="flex flex-col h-dvh w-full max-w-full overflow-hidden bg-[#F4F8F6] text-slate-900 font-sans">
       {/* Top Navbar */}
       <Navbar
         onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
@@ -424,7 +422,7 @@ const MainAppContent: React.FC = () => {
       />
 
       {/* Main Container with Sidebar */}
-      <div className="flex flex-1 min-w-0 w-full h-[calc(100vh-4rem)] overflow-hidden">
+      <div className="flex flex-1 min-w-0 w-full h-[calc(100dvh-4rem)] overflow-hidden">
         <Sidebar
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -433,11 +431,13 @@ const MainAppContent: React.FC = () => {
         />
 
         {/* Dynamic Main Body Content: Halaman utama yang di-scroll tanpa menggeser sidebar */}
-        <main className="flex-1 min-w-0 max-w-full h-full overflow-y-auto overflow-x-hidden flex flex-col">
+        <main className="flex-1 min-w-0 max-w-full h-full overflow-y-auto overflow-x-hidden overscroll-contain flex flex-col pb-[env(safe-area-inset-bottom)]">
           <div className="flex-1">
             <PageTransition key={activeModule}>
               <RouteErrorBoundary resetKey={activeModule} onFallbackHome={() => setActiveModule('dashboard')}>
-                <Suspense fallback={<PageLoader />}>{renderActiveView()}</Suspense>
+                <Suspense fallback={<PageSkeleton module={activeModule} role={currentRole} />}>
+                  {renderActiveView()}
+                </Suspense>
               </RouteErrorBoundary>
             </PageTransition>
           </div>

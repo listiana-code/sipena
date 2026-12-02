@@ -517,12 +517,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                     onClick={() => handleQuickLoginUser(u.id)}
                     className="w-full px-4 py-2.5 flex items-center justify-between text-left hover:bg-[#EFF8F4] transition-colors group"
                   >
-                    <div className="min-w-0">
-                      <span className="text-xs font-semibold text-slate-900 group-hover:text-emerald-800">
+                    <div className="flex items-center gap-1.5 min-w-0 pr-2">
+                      <span className="text-xs font-semibold text-slate-900 group-hover:text-emerald-800 shrink-0">
                         {u.role}
                       </span>
-                      <span className="text-slate-300 mx-1.5">·</span>
-                      <span className="text-xs text-slate-500 font-mono truncate">
+                      <span className="text-slate-300 shrink-0">·</span>
+                      <span className="text-xs text-slate-500 font-mono truncate block">
                         {u.scope}
                       </span>
                     </div>
@@ -586,7 +586,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                     Pilih jenis akun sesuai kredensial dinas Anda.
                   </p>
 
-                  <div className="mt-4 p-1 bg-[#F2F7F5] rounded-xl border border-[#E4ECE8] grid grid-cols-2 gap-1">
+                  <div className="mt-4 p-1 bg-[#F2F7F5] rounded-xl border border-[#E4ECE8] grid grid-cols-1 sm:grid-cols-2 gap-1">
                     <button
                       type="button"
                       onClick={() => handleSwitchLoginTab('pegawai_admin')}
@@ -631,7 +631,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   )}
 
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                       <label htmlFor="loginIdentifier" className="block text-xs font-semibold text-slate-800">
                         {loginRoleTab === 'psikolog'
                           ? 'Nomor SIPP / STR Psikolog'
@@ -686,7 +686,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                       <label htmlFor="loginPassword" className="block text-xs font-semibold text-slate-800">
                         Kata Sandi
                       </label>

@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeModule,
   onNavigate,
 }) => {
-  const { currentRole, currentUser, selectedKantorFilter, logout } = useApp();
+  const { currentRole, currentUser, kantors, selectedKantorFilter, setSelectedKantorFilter, logout } = useApp();
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [badgeVersion, setBadgeVersion] = useState(0);
 
@@ -370,26 +370,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar Container: Menyatu & Tetap Kokoh (Fixed/Sticky Docked), tidak ikut tergulung saat konten di-scroll */}
       <aside
-        className={`fixed md:relative top-16 md:top-0 bottom-0 left-0 z-40 shrink-0 flex flex-col h-[calc(100vh-4rem)] md:h-full bg-white border-r border-[#E4ECE8] transition-all duration-200 ease-out select-none ${
+        className={`fixed md:relative top-16 md:top-0 bottom-0 left-0 z-40 shrink-0 flex flex-col h-[calc(100dvh-4rem)] md:h-full bg-white border-r border-[#E4ECE8] transition-[transform,opacity] md:transition-[width,opacity] duration-200 ease-out select-none ${
           isOpen
             ? 'w-64 translate-x-0 opacity-100 shadow-lg md:shadow-none'
-            : 'w-0 -translate-x-full md:translate-x-0 md:w-0 border-r-0 opacity-0 overflow-hidden pointer-events-none'
+            : 'w-64 md:w-0 -translate-x-full md:translate-x-0 border-r-0 opacity-0 overflow-hidden pointer-events-none'
         }`}
       >
         <div className="w-64 flex flex-col h-full shrink-0 overflow-hidden">
-          <div className="flex md:hidden items-center justify-between px-4 py-3 border-b border-[#E4ECE8]">
+          <div className="flex md:hidden items-center justify-between px-4 py-2.5 border-b border-[#E4ECE8]">
             <span className="font-semibold text-xs text-slate-700">Menu Navigasi</span>
             <button
               type="button"
               onClick={onClose}
               aria-label="Tutup Menu Navigasi"
-              className="p-1 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4]"
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EFF8F4]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <nav aria-label="Navigasi Utama" className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
+          {/* Filter Wilayah Super Admin untuk Mobile (< md) */}
+          {currentRole === 'super_admin' && (
+            <div className="md:hidden px-3 py-2.5 border-b border-[#E4ECE8] bg-[#F7FBF9]">
+              <label htmlFor="mobileWilayahFilter" className="block text-[11px] font-semibold text-slate-500 mb-1">
+                Filter Wilayah Kantor SAR
+              </label>
+              <select
+                id="mobileWilayahFilter"
+                value={selectedKantorFilter}
+                onChange={(e) => setSelectedKantorFilter(e.target.value)}
+                className="w-full rounded-xl border border-[#E4ECE8] bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
+              >
+                <option value="semua">Nasional (Semua Kantor SAR)</option>
+                {kantors.map((k) => (
+                  <option key={k.id} value={k.id}>
+                    {k.nama} ({k.kode})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <nav aria-label="Navigasi Utama" className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-4">
             {currentGroups.map((group) => {
               const isCategoryOpen = !!openCategories[group.id];
               const hasActiveChild = group.items.some((item) => item.key === activeModule);
@@ -526,7 +548,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             })}
           </nav>
 
-          <div className="px-3.5 py-3 border-t border-[#E4ECE8] text-xs space-y-2.5 shrink-0 bg-white">
+          <div className="px-3.5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-[#E4ECE8] text-xs space-y-2.5 shrink-0 bg-white">
             <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
               <span className="flex items-center gap-1.5 font-medium text-slate-700">
                 <PhoneCall className="h-3.5 w-3.5 text-emerald-700" />

@@ -176,7 +176,7 @@ export const NotificationBell: React.FC = () => {
         }}
         aria-expanded={isOpen}
         aria-label="Buka Notifikasi"
-        className={`relative p-2 rounded-xl text-slate-600 hover:text-emerald-800 transition-colors select-none ${
+        className={`relative p-2.5 sm:p-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-slate-600 hover:text-emerald-800 transition-colors select-none ${
           isOpen ? 'bg-[#EFF8F4] text-emerald-800' : 'hover:bg-[#EFF8F4]'
         }`}
         title={unreadNotificationCount > 0 ? `${unreadNotificationCount} notifikasi belum dibaca` : 'Notifikasi Masuk'}
@@ -192,11 +192,10 @@ export const NotificationBell: React.FC = () => {
 
       {isOpen && (
         <div
-          className="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-[#E4ECE8] shadow-lg z-[100] overflow-hidden"
-          style={{ maxWidth: 'calc(100vw - 1.5rem)' }}
+          className="fixed left-3 right-3 top-[4.5rem] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 rounded-2xl bg-white border border-[#E4ECE8] shadow-lg z-[100] overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E4ECE8] bg-[#F2F7F5]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#E4ECE8] bg-[#F2F7F5]">
             <div className="flex items-center gap-2 text-xs">
               <span className="font-semibold text-sm text-slate-900">Pemberitahuan</span>
               <span className="text-slate-300">·</span>
@@ -233,7 +232,7 @@ export const NotificationBell: React.FC = () => {
             </div>
           </div>
 
-          <div className="max-h-96 overflow-y-auto divide-y divide-[#E4ECE8] bg-white">
+          <div className="max-h-[65dvh] sm:max-h-96 overflow-y-auto overscroll-contain divide-y divide-[#E4ECE8] bg-white">
             {notifications.length === 0 ? (
               <div className="py-10 px-4 text-center">
                 <div className="h-10 w-10 mx-auto rounded-xl bg-[#F2F7F5] flex items-center justify-center text-slate-400 mb-2">

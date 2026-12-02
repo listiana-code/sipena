@@ -144,9 +144,9 @@ export const FileViewer: React.FC = () => {
         }
       }}
     >
-      <div className="relative flex flex-col w-full max-w-5xl h-[92vh] bg-white rounded-2xl shadow-xl overflow-hidden border border-[#E4ECE8]">
+      <div role="dialog" aria-modal="true" className="relative flex flex-col w-full max-w-5xl h-[92dvh] bg-white rounded-2xl shadow-xl overflow-hidden border border-[#E4ECE8]">
         {/* Top Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E4ECE8] bg-[#F7FBF9]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 px-4 sm:px-5 py-3.5 border-b border-[#E4ECE8] bg-[#F7FBF9] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF7F2] text-emerald-700 flex-shrink-0">
               <FileText className="h-5 w-5" />
@@ -162,11 +162,11 @@ export const FileViewer: React.FC = () => {
           </div>
 
           {/* Tab Selector & Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex bg-[#F2F7F5] border border-[#E4ECE8] p-0.5 rounded-xl text-xs font-medium">
               <button
                 onClick={() => setActiveTab('preview')}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   activeTab === 'preview'
                     ? 'bg-white text-emerald-800 shadow-xs'
                     : 'text-slate-500 hover:text-slate-800'
@@ -177,7 +177,7 @@ export const FileViewer: React.FC = () => {
               {canViewAccessHistory && (
                 <button
                   onClick={() => setActiveTab('history')}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     activeTab === 'history'
                       ? 'bg-white text-emerald-800 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800'
@@ -192,8 +192,9 @@ export const FileViewer: React.FC = () => {
             {canDownload && (
               <button
                 onClick={handleDownload}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white text-xs font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white text-xs font-medium transition-colors cursor-pointer"
                 title="Unduh Dokumen"
+                aria-label="Unduh Dokumen"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Unduh</span>
@@ -203,7 +204,7 @@ export const FileViewer: React.FC = () => {
             <button
               type="button"
               onClick={closeFileViewer}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] text-slate-700 text-xs font-bold shadow-2xs transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4ECE8] bg-white hover:bg-[#EFF8F4] text-slate-700 text-xs font-bold shadow-2xs transition-colors cursor-pointer"
               title="Kembali"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-slate-600" />
@@ -212,7 +213,8 @@ export const FileViewer: React.FC = () => {
 
             <button
               onClick={closeFileViewer}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EAF3EE] transition-colors cursor-pointer"
+              aria-label="Tutup pratinjau berkas"
+              className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-[#EAF3EE] transition-colors cursor-pointer ml-auto md:ml-0"
               title="Tutup"
             >
               <X className="h-5 w-5" />
@@ -221,18 +223,18 @@ export const FileViewer: React.FC = () => {
         </div>
 
         {/* Security Warning Notice */}
-        <div className="flex items-center justify-between px-4 py-2 bg-amber-50/80 border-b border-amber-200/70 text-amber-800 text-xs">
+        <div className="flex items-center justify-between px-4 py-2 bg-amber-50/80 border-b border-amber-200/70 text-amber-800 text-xs shrink-0">
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 flex-shrink-0 text-amber-600" />
             <span>Dokumen Rahasia Internal BASARNAS. Setiap akses dan interaksi Anda tercatat dalam audit log.</span>
           </div>
-          <span className="hidden md:inline font-mono text-[10px] opacity-75">Enkripsi GDrive Privat</span>
+          <span className="hidden md:inline font-mono text-[10px] opacity-75">Penyimpanan Terenkripsi</span>
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-auto bg-[#F4F8F6] p-4 sm:p-6 flex items-center justify-center relative select-none">
+        <div className="flex-1 overflow-auto overscroll-contain bg-[#F4F8F6] p-3 sm:p-6 flex items-start justify-center relative select-none">
           {!isAuthorizedToAccess ? (
-            <div className="p-8 max-w-md w-full bg-white rounded-2xl shadow-xl border border-rose-200 text-center space-y-3">
+            <div className="my-auto p-6 sm:p-8 max-w-md w-full bg-white rounded-2xl shadow-xl border border-rose-200 text-center space-y-3">
               <div className="h-16 w-16 mx-auto rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
                 <ShieldAlert className="h-8 w-8" />
               </div>
@@ -242,7 +244,7 @@ export const FileViewer: React.FC = () => {
               </p>
             </div>
           ) : activeTab === 'preview' ? (
-            <div className="relative w-full max-w-3xl min-h-[500px] bg-white rounded-2xl shadow-md border border-[#E4ECE8] p-8 flex flex-col justify-between overflow-hidden">
+            <div className="relative my-auto w-full max-w-3xl min-h-[420px] sm:min-h-[500px] bg-white rounded-2xl shadow-md border border-[#E4ECE8] p-4 sm:p-8 flex flex-col justify-between overflow-hidden">
               {/* Dynamic Watermark Background */}
               {settings.pengaturan_file.watermark_aktif && (
                 <div className="absolute inset-0 pointer-events-none flex flex-wrap items-center justify-center gap-16 opacity-[0.08] -rotate-12 select-none overflow-hidden">
@@ -256,7 +258,7 @@ export const FileViewer: React.FC = () => {
 
               {/* Document Header Preview */}
               <div className="relative z-10 border-b border-[#E4ECE8] pb-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <span className="text-[10px] font-bold tracking-widest text-emerald-700 uppercase">
                       BADAN NASIONAL PENCARIAN DAN PERTOLONGAN (BASARNAS)
@@ -265,7 +267,7 @@ export const FileViewer: React.FC = () => {
                       {file.nama_file.replace(/_/g, ' ').replace(/\.pdf$/i, '')}
                     </h2>
                   </div>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EAF7F2] text-emerald-800 border border-emerald-200 text-xs font-bold">
+                  <div className="self-start sm:self-auto flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EAF7F2] text-emerald-800 border border-emerald-200 text-xs font-bold shrink-0">
                     <span>DOKUMEN RESMI</span>
                   </div>
                 </div>
@@ -274,7 +276,7 @@ export const FileViewer: React.FC = () => {
               {/* Document Body Simulation */}
               <div className="relative z-10 py-6 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-sans">
                 <div className="p-4 rounded-xl bg-[#F7FBF9] border border-[#E4ECE8]">
-                  <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-gray-400">Pengunggah:</span>{' '}
                       <span className="font-medium text-gray-800">{file.uploader?.nama_lengkap || 'Admin'}</span>
@@ -290,7 +292,7 @@ export const FileViewer: React.FC = () => {
                       <span className="font-medium text-gray-800">{file.jenis.toUpperCase()}</span>
                     </div>
                     <div>
-                      <span className="text-gray-400">File ID Drive:</span>{' '}
+                      <span className="text-gray-400">ID Dokumen:</span>{' '}
                       <span className="font-mono text-gray-500">{file.drive_file_id.substring(0, 16)}...</span>
                     </div>
                   </div>
@@ -328,7 +330,7 @@ export const FileViewer: React.FC = () => {
 
               <div className="flex-1 overflow-auto p-4 divide-y divide-[#E4ECE8]/70">
                 {accessLogs.map((log) => (
-                  <div key={log.id} className="py-3 flex items-center justify-between gap-4 text-xs">
+                  <div key={log.id} className="py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-xs">
                     <div className="flex items-center gap-3">
                       <div
                         className={`h-8 w-8 rounded-lg flex items-center justify-center font-bold uppercase text-[10px] ${

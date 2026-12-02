@@ -709,15 +709,15 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
 
       {/* 5. MODAL RINCIAN RIWAYAT KEDINASAN DARI ADMIN */}
       {selectedHistory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-xl w-full border border-[#E4ECE8] shadow-xl overflow-hidden">
-            <div className="p-5 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9]">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#EAF7F2] text-emerald-700 border border-emerald-200">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90dvh] flex flex-col border border-[#E4ECE8] shadow-xl overflow-hidden my-auto">
+            <div className="p-4 sm:p-5 border-b border-[#E4ECE8] flex items-center justify-between gap-2 bg-[#F7FBF9] shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2 rounded-xl bg-[#EAF7F2] text-emerald-700 border border-emerald-200 shrink-0">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-sm">
+                <div className="min-w-0">
+                  <h3 className="font-bold text-slate-900 text-sm truncate">
                     Rincian Riwayat Kedinasan & Penugasan
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -727,14 +727,15 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
               </div>
               <button
                 type="button"
+                aria-label="Tutup rincian riwayat kedinasan"
                 onClick={() => setSelectedHistory(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="p-2 sm:p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4 text-xs">
+            <div className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto overscroll-contain">
               <div className="p-4 rounded-2xl bg-[#EAF7F2]/60 border border-emerald-200/70 space-y-2">
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">
                   {selectedHistory.jenis_riwayat}
@@ -765,7 +766,7 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#E4ECE8] text-slate-600">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E4ECE8] text-slate-600">
                 <div>
                   <span className="text-[11px] text-slate-400 block">Diverifikasi & Dicatat Oleh:</span>
                   <span className="font-bold text-emerald-800">
@@ -796,15 +797,15 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
 
       {/* 6. MODAL RINCIAN SESI & SARAN PSIKOLOG */}
       {selectedSessionNote && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-xl w-full border border-[#E4ECE8] shadow-xl overflow-hidden">
-            <div className="p-5 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9]">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#EAF7F2] text-emerald-700 border border-emerald-200">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90dvh] flex flex-col border border-[#E4ECE8] shadow-xl overflow-hidden my-auto">
+            <div className="p-4 sm:p-5 border-b border-[#E4ECE8] flex items-center justify-between gap-2 bg-[#F7FBF9] shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2 rounded-xl bg-[#EAF7F2] text-emerald-700 border border-emerald-200 shrink-0">
                   <Calendar className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-sm">
+                <div className="min-w-0">
+                  <h3 className="font-bold text-slate-900 text-sm truncate">
                     Rincian Sesi & Saran Psikolog
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -814,15 +815,16 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
               </div>
               <button
                 type="button"
+                aria-label="Tutup rincian sesi"
                 onClick={() => setSelectedSessionNote(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] cursor-pointer transition-colors"
+                className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] cursor-pointer transition-colors shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#F7FBF9] border border-[#E4ECE8]">
+            <div className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto overscroll-contain">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#F7FBF9] border border-[#E4ECE8]">
                 <div>
                   <span className="text-[11px] text-slate-400 block">Psikolog Pendamping:</span>
                   <span className="font-bold text-emerald-800">
@@ -897,30 +899,31 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
 
       {/* 7. MODAL RESIDUAL RINCIAN PERMOHONAN */}
       {selectedRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-lg w-full border border-[#E4ECE8] shadow-xl overflow-hidden">
-            <div className="p-5 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9]">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col border border-[#E4ECE8] shadow-xl overflow-hidden my-auto">
+            <div className="p-4 sm:p-5 border-b border-[#E4ECE8] flex items-center justify-between gap-2 bg-[#F7FBF9] shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
                   <GitPullRequest className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-sm">
+                <div className="min-w-0">
+                  <h3 className="font-bold text-slate-900 text-sm truncate">
                     Rincian Permohonan Konseling
                   </h3>
-                  <p className="text-xs text-slate-500">Tiket ID: {selectedRequest.id}</p>
+                  <p className="text-xs text-slate-500 truncate">Tiket ID: {selectedRequest.id}</p>
                 </div>
               </div>
               <button
                 type="button"
+                aria-label="Tutup rincian permohonan"
                 onClick={() => setSelectedRequest(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] cursor-pointer transition-colors"
+                className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] cursor-pointer transition-colors shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-3 text-xs text-slate-700">
+            <div className="p-4 sm:p-6 space-y-3 text-xs text-slate-700 overflow-y-auto overscroll-contain">
               <div className="p-3.5 rounded-2xl bg-[#F7FBF9] border border-[#E4ECE8] space-y-1">
                 <div className="text-[11px] text-slate-400">Kategori & Urgensi:</div>
                 <div className="font-bold text-slate-900">
@@ -964,28 +967,29 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
 
       {/* 8. MODAL CETAK LEMBAR REKAP PORTOFOLIO RESMI (KOP BASARNAS) */}
       {isPrintModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 overflow-y-auto animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-4xl w-full border border-[#E4ECE8] shadow-xl overflow-hidden my-8">
-            <div className="p-4 border-b border-[#E4ECE8] flex items-center justify-between bg-[#F7FBF9] print:hidden">
-              <div className="flex items-center gap-2">
-                <Printer className="h-5 w-5 text-emerald-700" />
-                <h3 className="font-bold text-sm text-slate-900">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-start justify-center p-2 sm:p-4 bg-slate-900/50 overflow-y-auto overscroll-contain animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-4xl w-full border border-[#E4ECE8] shadow-xl overflow-hidden my-4 sm:my-8">
+            <div className="p-3.5 sm:p-4 border-b border-[#E4ECE8] flex flex-wrap items-center justify-between gap-2 bg-[#F7FBF9] print:hidden">
+              <div className="flex items-center gap-2 min-w-0">
+                <Printer className="h-5 w-5 text-emerald-700 shrink-0" />
+                <h3 className="font-bold text-sm text-slate-900 truncate">
                   Pratinjau Lembar Rekap Riwayat Personel
                 </h3>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs cursor-pointer transition-colors"
+                  className="px-3.5 py-2 sm:py-1.5 rounded-xl bg-[#1D9B7E] hover:bg-[#157D65] text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs cursor-pointer transition-colors"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Cetak / Simpan PDF</span>
                 </button>
                 <button
                   type="button"
+                  aria-label="Tutup pratinjau cetak"
                   onClick={() => setIsPrintModalOpen(false)}
-                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] cursor-pointer transition-colors"
+                  className="p-2 sm:p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-[#EAF3EE] cursor-pointer transition-colors"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -993,7 +997,7 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
             </div>
 
             {/* AREA DOKUMEN RESMI BASARNAS UNTUK DICETAK */}
-            <div className="p-8 sm:p-12 space-y-6 text-slate-900 bg-white">
+            <div className="p-4 sm:p-10 space-y-6 text-slate-900 bg-white">
               {/* KOP RESMI BASARNAS */}
               <div className="border-b-4 border-double border-slate-900 pb-4 text-center space-y-1">
                 <div className="text-xs font-bold uppercase tracking-widest text-slate-700">
@@ -1012,7 +1016,7 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                 <div className="font-bold text-slate-900 uppercase border-b border-slate-200 pb-1">
                   I. IDENTITAS PERSONEL
                 </div>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-slate-700">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-slate-700">
                   <div>
                     <span className="text-slate-500">Nama Lengkap:</span>{' '}
                     <b className="text-slate-900">{currentUser?.nama_lengkap}</b>
@@ -1029,7 +1033,7 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                     <span className="text-slate-500">Jabatan:</span>{' '}
                     <b className="text-slate-900">{currentUser?.jabatan || '-'}</b>
                   </div>
-                  <div className="col-span-2">
+                  <div className="sm:col-span-2">
                     <span className="text-slate-500">Unit Kerja:</span>{' '}
                     <b className="text-slate-900">{currentUser?.unit_kerja || '-'}</b>
                   </div>
@@ -1041,7 +1045,8 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                 <div className="font-bold text-xs uppercase text-slate-900">
                   II. RIWAYAT OPERASI SAR, PENUGASAN, & EVALUASI RESMI (DIVERIFIKASI ADMINISTRATOR)
                 </div>
-                <table className="w-full text-left border-collapse border border-slate-300 text-xs">
+                <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] text-left border-collapse border border-slate-300 text-xs">
                   <thead>
                     <tr className="bg-slate-100 text-[10px] font-bold uppercase text-slate-700 border-b border-slate-300">
                       <th className="p-2 border-r border-slate-300 w-10 text-center">NO</th>
@@ -1073,6 +1078,7 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                     )}
                   </tbody>
                 </table>
+                </div>
               </div>
 
               {/* BAGIAN III: REKAP LAYANAN KONSELING & EVALUASI PSIKOLOGIS */}
@@ -1080,7 +1086,8 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                 <div className="font-bold text-xs uppercase text-slate-900">
                   III. REKAP INTERVENSI & PENDAMPINGAN PSIKOLOGIS
                 </div>
-                <table className="w-full text-left border-collapse border border-slate-300 text-xs">
+                <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] text-left border-collapse border border-slate-300 text-xs">
                   <thead>
                     <tr className="bg-slate-100 text-[10px] font-bold uppercase text-slate-700 border-b border-slate-300">
                       <th className="p-2 border-r border-slate-300 w-10 text-center">NO</th>
@@ -1115,6 +1122,7 @@ export const PegawaiRiwayat: React.FC<PegawaiRiwayatProps> = ({ onNavigate }) =>
                     )}
                   </tbody>
                 </table>
+                </div>
               </div>
 
               {/* TANDA TANGAN & PENGESAHAN DOKUMEN */}
